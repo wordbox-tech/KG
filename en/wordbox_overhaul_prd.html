@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordbox: Comprehensive Growth PRD (V3)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">All docs</a></nav>
+    <h1 id="wordbox-comprehensive-growth-prd-v3"><a class="anchor" href="#wordbox-comprehensive-growth-prd-v3">#</a> Wordbox: Comprehensive Growth PRD (V3)</h1>
+<p><strong>Version:</strong> 3.0 (Post-Code Audit)</p>
+<p><strong>Objective:</strong> Eliminate critical funnel leaks, reduce latency, and establish a scalable monetization architecture to push Gross Revenue from ~$36K to $100K/month.</p>
+<p><strong>Key Metrics Targeted:</strong> Day 1 Retention (Currently 13.6%), Paywall Conversion (Currently 9.5%), Onboarding Completion.</p>
+<hr>
+<h2 id="priority-1-eliminating-onboarding-friction-latency-p0"><a class="anchor" href="#priority-1-eliminating-onboarding-friction-latency-p0">#</a> Priority 1: Eliminating Onboarding Friction &amp; Latency (P0)</h2>
+<p><em>The funnel is currently broken at the very top. 26,000 users drop off before ever starting a lesson due to latency, premature gating, and UX bugs.</em></p>
+<h3 id="11-the-complete-user-funnel-remote-config-driven"><a class="anchor" href="#11-the-complete-user-funnel-remote-config-driven">#</a> 1.1 The Complete User Funnel (Remote Config Driven)</h3>
+<p><strong>Problem:</strong> The app forces users to sign in immediately after onboarding, causing massive abandonment (26K drop-off). Sign-in should only be triggered when it has a purpose (securing a purchase).</p>
+<p><strong>Code Audit Reality:</strong> The onboarding order and chat blocks are entirely driven by Firebase Remote Config (<code>onboarding_screens</code> and <code>onboarding_chat_blocks</code>). Guest mode already exists in the codebase (<code>CommandLoginAccountGuest.cs</code>).</p>
+<p><strong>The Funnel (Step by Step):</strong></p>
+<pre><code>flowchart TD
+    A[App Open / Splash] --&gt; B[Onboarding Questionnaire]
+    B --&gt; C[&quot;🔒 SOFT PAYWALL #1\n(Post-Onboarding)&quot;]
+    C --&gt;|User Pays| D[&quot;✅ Sign-In / Create Account\n(to secure purchase)&quot;]
+    D --&gt; E[Premium User → Main Feed]
+    C --&gt;|User Taps X| F[&quot;Guest Mode\n(Anonymous Firebase Sign-In)&quot;]
+    F --&gt; G[Lesson 1 - Free]
+    G --&gt; H[Lesson 1 Complete → Score Screen]
+    H --&gt; I[&quot;🔒 SOFT PAYWALL #2\n(Post-Lesson 1)&quot;]
+    I --&gt;|User Pays| J[&quot;✅ Sign-In / Create Account\n(to secure purchase)&quot;]
+    J --&gt; E
+    I --&gt;|User Taps X| K[&quot;🎁 Referral Unlock Modal\n&#x27;Refer a friend, unlock the next level free!&#x27;&quot;]
+    K --&gt;|User Shares| L[Lesson 2 Unlocked - Free]
+    K --&gt;|User Dismisses| M[&quot;🔒 FLASH SALE PAYWALL\n(Discount Offer)&quot;]
+    M --&gt;|User Pays| J
+    M --&gt;|User Taps X| L
+    L --&gt; N[Lessons 2-3 + Boss Battle - Free]
+    N --&gt; O[&quot;🔒 HARD PAYWALL\n(Lesson 4 Gate)&quot;]
+    O --&gt;|User Pays| J
+    O --&gt;|Cannot Dismiss| P[User Must Convert or Churn]
+
+    subgraph &quot;RETURNING GUEST (2nd App Open)&quot;
+        Q[App Re-Open / Splash] --&gt;|Guest detected\nisAnonymous == true| R[&quot;🔑 Login / Create Account Modal\n&#x27;Save your progress!&#x27;&quot;]
+        R --&gt;|User Signs In| S[Resume at last lesson]
+        R --&gt;|User Skips| T[Resume as Guest]
+    end</code></pre>
+<p><strong>Requirements:</strong></p>
+<ol>
+<li><strong>Soft Paywall #1 (Post-Onboarding):</strong> Immediately after the onboarding questionnaire finishes, show the paywall. This captures high-intent impulse buyers. Must have a clear &quot;X&quot; to dismiss.</li>
+<li><strong>Sign-In Only on Conversion:</strong> If the user purchases on <em>any</em> paywall, trigger the sign-in/account creation flow immediately after payment to bind the purchase to a persistent account. Do NOT show sign-in before payment.</li>
+<li><strong>Guest Mode Fallback:</strong> If the user dismisses Paywall #1, use the existing <code>CommandLoginAccountGuest.cs</code> anonymous Firebase sign-in to drop them directly into Lesson 1. No account creation required.</li>
+<li><strong>Soft Paywall #2 (Post-Lesson 1):</strong> After the user completes Lesson 1 and sees their score/summary screen, show the paywall again. The user has now experienced value. Must have a clear &quot;X&quot; to dismiss.</li>
+<li><strong>Referral Unlock on Paywall #2 Rejection:</strong> If the user taps &quot;X&quot; on Paywall #2, trigger the Referral Unlock modal: <em>&quot;Not ready yet? Refer a friend and unlock the next level for free!&quot;</em> with a native share sheet CTA. Reward both referrer (+1 free level) and referee (+1 free level on install).</li>
+<li><strong>Flash Sale Paywall (Referral Fallback):</strong> If the user dismisses the referral modal without sharing, trigger a Flash Sale Paywall (e.g. 50% off for 15 minutes). If they dismiss this as well, they continue as a guest through Lessons 2-3 and their first Boss Battle.</li>
+<li><strong>Hard Paywall (Lesson 4):</strong> At the start of Lesson 4, show a non-dismissable hard paywall. The user must convert or leave.</li>
+<li><strong>Second App Open → Login Prompt:</strong> On the next app launch, <code>CommandAutoLogin</code> detects the user as an anonymous Firebase guest (<code>FirebaseAuth.DefaultInstance.CurrentUser.IsAnonymous == true</code>). Instead of silently resuming, show a dismissable login modal: <em>&quot;Create an account to save your progress!&quot;</em> with Apple/Google/Email sign-in options and a &quot;Skip&quot; button. If the user signs in, link the anonymous account to the new identity. If they skip, resume as guest. This prompt fires only once per session; do not re-show on subsequent opens if already skipped.</li>
+<li><strong>Remote Config Implementation:</strong> Use Firebase Remote Config keys <code>onboarding_screens</code> and <code>hard_paywall_from_pathway</code> to orchestrate this without an app update wherever possible.</li>
+</ol>
+<h3 id="11b-the-splash-screen-wipe-bug-p0"><a class="anchor" href="#11b-the-splash-screen-wipe-bug-p0">#</a> 1.1b The Splash Screen Wipe Bug (P0)</h3>
+<p><strong>Problem:</strong> The 6-second splash screen contains a fatal flaw for logged-out users.</p>
+<p><strong>Code Audit Reality:</strong> If <code>FirebaseAuth.DefaultInstance.CurrentUser == null</code> during splash, the app calls <code>PlayerPrefs.DeleteAll()</code> before sending the user to onboarding. This indiscriminately wipes all local preferences (locales, cached settings, notifications).</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li><strong>Narrow the Scope:</strong> Remove <code>PlayerPrefs.DeleteAll()</code>. Only clear specific auth/session keys during logout so unrelated app state is preserved.</li>
+</ul>
+<h3 id="12-zero-latency-onboarding"><a class="anchor" href="#12-zero-latency-onboarding">#</a> 1.2 Zero-Latency Onboarding</h3>
+<p><strong>Problem:</strong> The 6-second splash screen and 14-second onboarding delays kill momentum. Voiceovers fetch in real-time, blocking UI interaction.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li><strong>Asynchronous Audio:</strong> All voiceovers during onboarding must fetch asynchronously in the background. The user must be able to tap/progress without waiting for audio.</li>
+<li><strong>Silent Fallback:</strong> If audio fails to load within 500ms, fail silently and proceed with text-only.</li>
+<li><strong>Addressables Migration:</strong> The audit confirmed no usage of <code>Addressables.LoadAssetAsync</code>. Heavy assets currently use synchronous <code>Resources.Load</code> or Remote Media. Migrate core UI assets to Unity Addressables to slash the cold start to &lt; 2.5 seconds.</li>
+</ul>
+<h3 id="13-netflix-style-genre-grid"><a class="anchor" href="#13-netflix-style-genre-grid">#</a> 1.3 Netflix-Style Genre Grid</h3>
+<p><strong>Problem:</strong> The &quot;chat-style&quot; AI genre selection is slow, buggy (padding/translation leakage), and forces users to read rather than tap.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li><strong>Visual Grid:</strong> Replace the chat flow with a responsive, multi-select visual grid (e.g., Comedy, Drama, Sci-Fi, Action).</li>
+<li><strong>3-Second Target:</strong> The user should be able to select their genres and hit &quot;Continue&quot; in under 3 seconds.</li>
+<li><strong>Strict Filtering:</strong> When a user selects a genre, the backend (Neo4j) must strictly enforce it. (Fixing the 274,000 &quot;skip&quot; events).</li>
+</ul>
+<h3 id="14-gift-box-tap-target-ux-fix"><a class="anchor" href="#14-gift-box-tap-target-ux-fix">#</a> 1.4 Gift Box Tap Target UX Fix</h3>
+<p><strong>Problem:</strong> There is a minor UX bug with the onboarding/retention gift box. If users do not tap very precisely on the box, it does not open.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li><strong>Increase Tap Target Area:</strong> Expand the hit box / colliders of the gift box interaction asset by at least 150%. </li>
+<li><strong>Visual Feedback:</strong> Ensure a distinct press/scale animation plays on touch-down to provide clear visual feedback, even if the tap is slightly off-center.</li>
+</ul>
+<hr>
+<h2 id="priority-2-fixing-content-quality-journey-alignment-p0"><a class="anchor" href="#priority-2-fixing-content-quality-journey-alignment-p0">#</a> Priority 2: Fixing Content Quality &amp; Journey Alignment (P0)</h2>
+<p><em>Trial conversion is high (71%), but users churn and request refunds because the core learning experience feels too short and disconnected from onboarding goals.</em></p>
+<h3 id="21-immersion-via-longer-video-clips"><a class="anchor" href="#21-immersion-via-longer-video-clips">#</a> 2.1 Immersion via Longer Video Clips</h3>
+<p><strong>Problem:</strong> The current 3-second clips are too short for users to fully understand the vocabulary context or connect with the movie scene, leading to refund comments about expectations not being met.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li><strong>10-15 Second Standard:</strong> The backend clip generation logic must extract 10-15 second segments to allow immersive, contextual learning.</li>
+<li><strong>Context Buffers:</strong> Ensure the clip includes the full sentence containing the vocabulary word, plus a clear narrative buffer before and after so the scene is fully understood.</li>
+</ul>
+<h3 id="22-goal-aligned-topic-curriculum-cake-english-model"><a class="anchor" href="#22-goal-aligned-topic-curriculum-cake-english-model">#</a> 2.2 Goal-Aligned Topic Curriculum (Cake English Model)</h3>
+<p><strong>Problem:</strong> The learning journey feels disconnected. Lessons do not align with the personal goals users selected during onboarding (e.g., job interviews, travel, meetings, dating).</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li><strong>Interest-Based Topic Categorization:</strong> Restructure the curriculum tree. Even with a limited number of lessons, organize them into clear, goal-specific tracks (e.g., &quot;English for Dating,&quot; &quot;Business Meetings,&quot; &quot;Travel Survival&quot;).</li>
+<li><strong>User-Selected Paths:</strong> After onboarding, route the user directly to their primary topic track while keeping other tracks available to choose from freely. Reference <em>Cake English</em> for UI topic alignment.</li>
+</ul>
+<hr>
+<h2 id="priority-3-the-monetization-architecture-p0"><a class="anchor" href="#priority-3-the-monetization-architecture-p0">#</a> Priority 3: The Monetization Architecture (P0)</h2>
+<p><em>The app has 77 fragmented RevenueCat SKUs, a 90.5% paywall close rate, and localization/pricing errors in top-tier currencies.</em></p>
+<h3 id="31-paywall-trigger-points-sign-in-binding"><a class="anchor" href="#31-paywall-trigger-points-sign-in-binding">#</a> 3.1 Paywall Trigger Points &amp; Sign-In Binding</h3>
+<p><strong>Problem:</strong> The paywall currently triggers right after login as a hard stop, and sign-in is decoupled from purchase intent.</p>
+<p><strong>Code Audit Reality:</strong> Paywall triggers are controlled by Remote Config keys (<code>hard_paywall_enabled</code>, <code>hard_paywall_from_pathway</code>, <code>show_premium_ad_before_lesson</code>). Purchase flow goes through <code>IAPHandler.cs</code> → Firestore write → backend <code>setpremium</code> endpoint.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>Consolidate all paywall trigger logic to match the funnel defined in Section 1.1 (Post-Onboarding → Post-Lesson 1 → Lesson 4 Hard Gate).</li>
+<li>After a successful purchase callback from <code>CommandPurchaseSubscription.cs</code>, immediately present the sign-in/account creation modal <em>before</em> confirming the IAP order, ensuring the purchase is bound to a persistent identity.</li>
+<li><strong>Paywall Pricing Display Audit (VND Bug):</strong> The lifetime plan price is incorrect for Vietnamese Dong. Audit the locale-specific currency formatting in <code>CommandGetPremiumScreenInformation.cs</code> and ensure prices are pulled from the IAP store&#x27;s localized price, not manually formatted.</li>
+</ul>
+<h3 id="32-the-referral-unlock-system"><a class="anchor" href="#32-the-referral-unlock-system">#</a> 3.2 The Referral Unlock System</h3>
+<p><strong>Problem:</strong> Organic growth is &lt;5%. When a user closes the paywall, they generate $0 value.</p>
+<p><strong>Code Audit Reality:</strong> Share functionality already exists (<code>CommandSocialInvitationShare.cs</code>, <code>CommandSocialStreakShare.cs</code>) using Firebase Dynamic Links.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li><strong>Trigger Point:</strong> Fire the Referral Unlock modal specifically when the user taps &quot;X&quot; on Soft Paywall #2 (Post-Lesson 1). Do NOT trigger it on Paywall #1 or the Hard Paywall.</li>
+<li><strong>Modal Copy:</strong> <em>&quot;Not ready yet? Refer a friend and unlock the next level for free!&quot;</em></li>
+<li><strong>Mechanic:</strong> Use the existing <code>CommandSocialInvitationShare</code> to generate a Firebase Dynamic Link. On successful referee install and first lesson completion, grant both the referrer and referee +1 unlocked level.</li>
+<li><strong>Fallback:</strong> If the user dismisses the referral modal without sharing, trigger the Flash Sale Paywall. If they dismiss that as well, still unlock Lesson 2 to keep them in the funnel. The goal is retention, not gatekeeping.</li>
+</ul>
+<h3 id="33-full-revenuecat-migration-replacing-unity-iap"><a class="anchor" href="#33-full-revenuecat-migration-replacing-unity-iap">#</a> 3.3 Full RevenueCat Migration (Replacing Unity IAP)</h3>
+<p><strong>Problem:</strong> The app has dozens of hardcoded SKUs (e.g., <code>premium_ds70_lifetime</code>) preventing dynamic A/B testing.</p>
+<p><strong>Code Audit Reality:</strong> The app currently relies heavily on native Unity IAP for its product catalog and purchases. RevenueCat is currently <em>only</em> used for login and syncing (<code>RevenueCatSync.cs</code>), not for driving the paywall or checking entitlements.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li><strong>Implement RevenueCat <code>GetOfferings()</code>:</strong> Replace the Unity <code>ProductsCatalogSO</code> and Remote Config <code>products_catalog</code> with dynamic RevenueCat Offerings.</li>
+<li><strong>Deprecate Unity IAP Hardcoding:</strong> Remove all hardcoded suffix strings and shift purchase execution from <code>IAPHandler.cs</code> to RevenueCat&#x27;s SDK.</li>
+</ul>
+<hr>
+<h2 id="priority-4-opening-new-revenue-streams-p1"><a class="anchor" href="#priority-4-opening-new-revenue-streams-p1">#</a> Priority 4: Opening New Revenue Streams (P1)</h2>
+<p><em>The app currently generates $0 from ads, leaving massive money on the table from the 90.5% who refuse to pay $24.99.</em></p>
+<h3 id="41-rewarded-video-premium-content-unlock"><a class="anchor" href="#41-rewarded-video-premium-content-unlock">#</a> 4.1 Rewarded Video (Premium Content Unlock)</h3>
+<p><strong>Problem:</strong> Free users hit a wall and churn.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>Integrate AppLovin MAX or Google AdMob.</li>
+<li>When a free user taps a locked premium TV series, show the paywall with a secondary CTA: <em>&quot;Watch Ad to Unlock This Lesson.&quot;</em></li>
+<li>Grant temporary access upon successful 30-second ad view.</li>
+</ul>
+<h3 id="42-the-web2app-funnel"><a class="anchor" href="#42-the-web2app-funnel">#</a> 4.2 The Web2App Funnel</h3>
+<p><strong>Problem:</strong> 100% of UA spend on Meta loses 30% margin to Apple/Google.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>Configure the Stripe integration in RevenueCat.</li>
+<li>Build a Web Checkout flow on the Kalagato landing page.</li>
+<li>Implement Firebase Dynamic Links: Web purchasers click a link, install the app, and the deep link auto-authenticates their email against RevenueCat to unlock premium instantly.</li>
+</ul>
+<hr>
+<h2 id="priority-5-technical-cleanup-localization-p2"><a class="anchor" href="#priority-5-technical-cleanup-localization-p2">#</a> Priority 5: Technical Cleanup &amp; Localization (P2)</h2>
+<h3 id="51-spanish-localization-leakage"><a class="anchor" href="#51-spanish-localization-leakage">#</a> 5.1 Spanish Localization Leakage</h3>
+<p><strong>Problem:</strong> Spanish strings appear in English, Turkish, and Portuguese flows, alienating non-Spanish users.</p>
+<p><strong>Code Audit Reality:</strong> Unity Localization fallback is explicitly disabled, and the base project locale is English. Therefore, there is no &quot;Spanish fallback chain&quot; causing this issue in the client.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li><strong>Audit Backend &amp; Remote Config:</strong> The leakage is coming from localized table contents, backend payloads, or Remote Config content. Audit the backend content database (Neo4j/Firestore) and Remote Config JSONs to remove hardcoded Spanish strings.</li>
+</ul>
+<h3 id="52-intra-lesson-analytics-tracking"><a class="anchor" href="#52-intra-lesson-analytics-tracking">#</a> 5.2 Intra-Lesson Analytics Tracking</h3>
+<p><strong>Problem:</strong> We know 30% of users drop off during Lesson 1, but we don&#x27;t know <em>where</em>.</p>
+<p><strong>Code Audit Reality:</strong> The app does not currently emit granular funnel events like <code>lesson_video_start</code>. It emits differently named events like <code>lesson_play_lesson</code> and <code>question_feedback</code>.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li><strong>Standardize Funnel Events:</strong> Align the analytics dashboards with the actual events fired by <code>AnalyticsFirebase.cs</code>, or implement the missing granular tracking events: <code>lesson_video_start</code>, <code>lesson_pronunciation_start</code>, and <code>hardpaywall_close</code>.</li>
+</ul>
+  </main>
+</body>
+</html>

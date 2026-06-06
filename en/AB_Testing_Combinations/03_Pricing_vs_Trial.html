@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase 2 Matrix: Trial Length vs. Pricing &amp; Offers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="../index.html">All docs</a></nav>
+    <h1 id="phase-2-matrix-trial-length-vs-pricing-offers"><a class="anchor" href="#phase-2-matrix-trial-length-vs-pricing-offers">#</a> Phase 2 Matrix: Trial Length vs. Pricing &amp; Offers</h1>
+<blockquote><strong>Goal:</strong> Maximize LTV and Trial-to-Paid conversion (currently 71%).</blockquote>
+<blockquote><strong>Traffic Allocation:</strong> 25% per variant (4 variants total)</blockquote>
+<blockquote><strong>Prerequisite:</strong> Locked to the winning variant from Phase 1.</blockquote>
+<hr>
+<h2 id="the-core-problem"><a class="anchor" href="#the-core-problem">#</a> The Core Problem</h2>
+<p>Wordbox has excellent trial conversion, but we need to know if 7 days is too long (causing users to forget and cancel) or if $24.99 is the absolute pricing ceiling. We also need to test transaction abandonment.</p>
+<h2 id="the-variants"><a class="anchor" href="#the-variants">#</a> The Variants</h2>
+<h3 id="variant-a-control-current-state"><a class="anchor" href="#variant-a-control-current-state">#</a> Variant A (Control - Current State)</h3>
+<ul>
+<li><strong>Trial Length:</strong> 7 Days</li>
+<li><strong>Pricing Options:</strong> Monthly ($9.99) &amp; Annual ($24.99)</li>
+<li><strong>Default Option:</strong> Annual</li>
+<li><strong>Abandonment Offer:</strong> None</li>
+<li><strong>Hypothesis:</strong> Baseline metrics.</li>
+</ul>
+<h3 id="variant-b-the-urgency-model"><a class="anchor" href="#variant-b-the-urgency-model">#</a> Variant B (The &quot;Urgency&quot; Model)</h3>
+<ul>
+<li><strong>Trial Length:</strong> 3 Days</li>
+<li><strong>Pricing Options:</strong> Monthly ($9.99) &amp; Annual ($24.99)</li>
+<li><strong>Default Option:</strong> Annual</li>
+<li><strong>Abandonment Offer:</strong> None</li>
+<li><strong>Hypothesis:</strong> Shorter trial forces faster engagement and prevents &quot;trial fatigue&quot; where users get bored before the billing cycle hits.</li>
+</ul>
+<h3 id="variant-c-the-price-anchoring-model"><a class="anchor" href="#variant-c-the-price-anchoring-model">#</a> Variant C (The &quot;Price Anchoring&quot; Model)</h3>
+<ul>
+<li><strong>Trial Length:</strong> 7 Days</li>
+<li><strong>Pricing Options:</strong> Weekly ($4.99) / Monthly ($9.99) / Annual ($24.99)</li>
+<li><strong>Default Option:</strong> Annual</li>
+<li><strong>Abandonment Offer:</strong> None</li>
+<li><strong>Hypothesis:</strong> Introducing a weekly tier makes the $24.99 annual plan look like a massive bargain, increasing annual opt-ins.</li>
+</ul>
+<h3 id="variant-d-the-abandonment-net-model"><a class="anchor" href="#variant-d-the-abandonment-net-model">#</a> Variant D (The &quot;Abandonment Net&quot; Model)</h3>
+<ul>
+<li><strong>Trial Length:</strong> 7 Days</li>
+<li><strong>Pricing Options:</strong> Monthly ($9.99) &amp; Annual ($24.99)</li>
+<li><strong>Default Option:</strong> Annual</li>
+<li><strong>Abandonment Offer:</strong> When user taps &quot;X&quot; on paywall, show immediate modal: &quot;50% off Annual Plan ($12.49/yr) - No Trial, Pay Now&quot;</li>
+<li><strong>Hypothesis:</strong> Captures the 90.5% of users who currently close the paywall, trading trial risk for immediate, discounted cash flow.</li>
+</ul>
+<hr>
+<h2 id="winning-criteria"><a class="anchor" href="#winning-criteria">#</a> Winning Criteria</h2>
+<p>The winning variant must maximize <strong>Average Revenue Per User (ARPU)</strong> and <strong>Total MRR</strong>. </p>
+<p>If Variant D generates more immediate cash flow but lower overall LTV, it may still be the winner if CAC (Customer Acquisition Cost) requires fast payback.</p>
+  </main>
+</body>
+</html>

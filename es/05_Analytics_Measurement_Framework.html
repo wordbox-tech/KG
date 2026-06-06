@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordbox: Análisis &amp; Marco de medición</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">Todos los documentos</a></nav>
+    <h1 id="wordbox-analytics-measurement-framework"><a class="anchor" href="#wordbox-analytics-measurement-framework">#</a> Wordbox: Análisis &amp; Marco de medición</h1>
+<blockquote><strong>Fuente:</strong> Investigación sintetizada de las partes 1 y 2 del banco de conocimientos de YouTube &amp; 3 (701 fuentes de vídeo)</blockquote>
+<blockquote><strong>Aplicado a:</strong> Wordbox Inglés — Actual: Firebase análisis exclusivos, sin seguimiento granular dentro de la lección</blockquote>
+<hr>
+<h2 id="1-the-analytics-tech-stack"><a class="anchor" href="#1-the-analytics-tech-stack">#</a> 1. La pila de tecnología analítica</h2>
+<h3 id="recommended-stack-for-wordbox"><a class="anchor" href="#recommended-stack-for-wordbox">#</a> Pila recomendada para Wordbox</h3>
+<table><tbody>
+<tr><th>Herramienta</th><th>Objetivo</th><th>Prioridad</th><th>Costo</th></tr>
+<tr><td><strong>RevenueCat</strong></td><td>Infraestructura de suscripción, MRR/ARR, métricas de instalación a pago</td><td>P0 (parcialmente integrado)</td><td>Nivel gratuito disponible</td></tr>
+<tr><td><strong>Superwall</strong></td><td>Pruebas A/B remotas del paywall sin actualizaciones de aplicaciones</td><td>P0</td><td>Nivel gratuito disponible</td></tr>
+<tr><td><strong>Firebase Análisis</strong></td><td>Seguimiento de eventos, análisis de cohortes, informes de fallos</td><td>Ya en uso</td><td>Gratis</td></tr>
+<tr><td><strong>PostHog</strong></td><td>Análisis de productos, repeticiones de sesiones, pruebas A/B, embudos</td><td>P1</td><td>Programa de inicio gratuito (créditos de 50 000 dólares)</td></tr>
+<tr><td><strong>Mixpanel</strong></td><td>Análisis basados ​​en eventos, flujos de usuarios, participación de funciones</td><td>P1 (alternativa a PostHog)</td><td>Nivel gratuito</td></tr>
+<tr><td><strong>Sensor Tower</strong></td><td>Inteligencia de mercado, ingresos de la competencia, tendencias de palabras clave</td><td>P1</td><td>Pagado</td></tr>
+<tr><td><strong>Amplitud</strong></td><td>Economía unitaria profunda, paneles ROAS, análisis de caída</td><td>P2</td><td>Nivel gratuito</td></tr>
+<tr><td><strong>Singular / Ajustar / AppsFlyer</strong></td><td>Socio de medición móvil (MMP) para atribución de anuncios</td><td>P1 (al escalar anuncios pagados)</td><td>Varía</td></tr>
+</tbody></table>
+<h3 id="why-each-tool-matters"><a class="anchor" href="#why-each-tool-matters">#</a> Por qué es importante cada herramienta</h3>
+<ul>
+<li><strong>Sensor Tower:</strong> Usar <em>antes</em> cualquier decisión sobre el producto. Realice un seguimiento de los ingresos de la competencia y valide nichos. Si las aplicaciones en su espacio ganan entre $ 50 y $ 100 mil o más al mes, el mercado está probado.</li>
+<li><strong>PostHog/Mixpanel:</strong> Pista <em>cada función hace clic</em> dentro de la aplicación. Identifique qué funciones les gustan más a los usuarios → conviértalas en el punto focal del marketing.</li>
+<li><strong>Superwall:</strong> Intercambie, pruebe A/B y analice de forma remota diseños de muros de pago en tiempo real. No se necesita actualización de la aplicación. La mayor palanca de ingresos.</li>
+<li><strong>RevenueCat:</strong> Calcule la conversión exacta de instalación a pago, MRR, abandono y LTV por cohorte. Estándar de la industria.</li>
+</ul>
+<hr>
+<h2 id="2-north-star-metrics"><a class="anchor" href="#2-north-star-metrics">#</a> 2. Métricas de la estrella del norte</h2>
+<h3 id="the-unit-economics-equation"><a class="anchor" href="#the-unit-economics-equation">#</a> La ecuación de economía unitaria</h3>
+<pre><code>LTV &gt; CAC → Profitable growth engine</code></pre>
+<pre><code>LTV:CAC Ratio ≥ 3:1 → Highly profitable
+LTV:CAC Ratio = 1:1 → Breaking even
+LTV:CAC Ratio &lt; 1:1 → Burning money</code></pre>
+<h3 id="key-metrics-dashboard"><a class="anchor" href="#key-metrics-dashboard">#</a> Panel de métricas clave</h3>
+<table><tbody>
+<tr><th>Métrico</th><th>Definición</th><th>Wordbox Actual</th><th>Objetivo</th><th>Punto de referencia</th></tr>
+<tr><td><strong>Retención D1</strong></td><td>% de usuarios que regresan el día 1</td><td>13,6%</td><td>25-30%</td><td>25-35% (educación)</td></tr>
+<tr><td><strong>Retención D7</strong></td><td>% de usuarios que regresan el día 7</td><td>2,6%</td><td>10-15%</td><td>10-15% (educación)</td></tr>
+<tr><td><strong>Retención D30</strong></td><td>% de usuarios que regresan el día 30</td><td>0,77%</td><td>5-8%</td><td>5-10% (educación)</td></tr>
+<tr><td><strong>DAU/MAU</strong></td><td>Relación de adherencia diaria</td><td>5-6,4%</td><td>15-20%</td><td>15-20% (educación)</td></tr>
+<tr><td><strong>Instalación pagada</strong></td><td>% de instalaciones que se convierten en pagas</td><td>~3,6%</td><td>10%+ (EE.UU.)</td><td>4% mínimo, 10%+ excepcional</td></tr>
+<tr><td><strong>Tasa de inicio de prueba</strong></td><td>% de espectadores del paywall que inician la prueba</td><td>8,2%</td><td>15%+</td><td>15% saludable, 34% excepcional</td></tr>
+<tr><td><strong>De prueba a pago</strong></td><td>% de pruebas que se convierten en pagas</td><td>71% ✅</td><td>Mantener</td><td>30% mínimo, 50%+ excelente</td></tr>
+<tr><td><strong>Tasa de cierre del paywall</strong></td><td>% que cierra el paywall sin acción</td><td>90,5%</td><td>&lt;70%</td><td>—</td></tr>
+<tr><td><strong>ARPU</strong></td><td>Ingresos por usuario activo</td><td>~$1.30/mes</td><td>$2-3+</td><td>$1-3 global (educación)</td></tr>
+<tr><td><strong>TVL</strong></td><td>Ingresos de por vida por usuario de pago</td><td>~$28 (estimado)</td><td>$60+</td><td>Varía</td></tr>
+<tr><td><strong>CAC</strong></td><td>Costo de adquirir un usuario de pago</td><td>Desconocido</td><td>&lt;$20</td><td>—</td></tr>
+<tr><td><strong>Rotación mensual</strong></td><td>% suscriptores que cancelan mensualmente</td><td>~27% (tasa de cancelación)</td><td>&lt;10%</td><td>10% de referencia</td></tr>
+<tr><td><strong>Tasa de apertura de notificaciones</strong></td><td>% notificaciones abiertas</td><td>0,15%</td><td>3-5%</td><td>3-5%</td></tr>
+<tr><td><strong>Tasa de revisión</strong></td><td>% de usuarios que abandonan la reseña de la App Store</td><td>0,35%</td><td>1-3%</td><td>1-3% promedio de la industria</td></tr>
+</tbody></table>
+<hr>
+<h2 id="3-funnel-tracking-framework"><a class="anchor" href="#3-funnel-tracking-framework">#</a> 3. Marco de seguimiento del embudo</h2>
+<h3 id="the-complete-user-journey-events-to-track"><a class="anchor" href="#the-complete-user-journey-events-to-track">#</a> El recorrido completo del usuario (eventos a seguir)</h3>
+<pre><code>app_install
+    │
+    ├── first_open
+    │       │
+    │       ├── onboarding_screen_1_view
+    │       ├── onboarding_screen_2_view
+    │       ├── ...
+    │       ├── onboarding_screen_N_view
+    │       ├── onboarding_genre_selected (with genre params)
+    │       ├── onboarding_proficiency_selected (with level param)
+    │       ├── onboarding_goal_selected (with goal param)
+    │       ├── onboarding_plan_generated
+    │       │
+    │       ├── review_prompt_shown (during onboarding)
+    │       ├── review_submitted / review_dismissed
+    │       │
+    │       ├── paywall_1_view (post-onboarding)
+    │       ├── paywall_1_trial_start / paywall_1_purchase / paywall_1_close
+    │       │
+    │       ├── guest_mode_entered
+    │       │
+    │       ├── lesson_1_start
+    │       ├── lesson_video_start          ← MISSING (P0)
+    │       ├── lesson_video_complete
+    │       ├── lesson_pronunciation_start   ← MISSING (P0)
+    │       ├── lesson_pronunciation_complete
+    │       ├── lesson_question_answer (with correct/incorrect param)
+    │       ├── lesson_1_complete
+    │       ├── lesson_1_score_view
+    │       │
+    │       ├── paywall_2_view (post-lesson)
+    │       ├── paywall_2_trial_start / paywall_2_purchase / paywall_2_close
+    │       │
+    │       ├── referral_modal_view
+    │       ├── referral_share_sent / referral_dismissed
+    │       │
+    │       ├── lesson_2_start → lesson_2_complete
+    │       ├── lesson_3_start → lesson_3_complete
+    │       ├── boss_battle_start → boss_battle_complete
+    │       │
+    │       ├── hard_paywall_view (Lesson 4)
+    │       ├── hard_paywall_purchase / hard_paywall_close  ← MISSING
+    │       │
+    │       ├── account_created (post-purchase binding)
+    │       │
+    │       └── premium_activated
+    │
+    ├── session_start (daily)
+    │       ├── daily_word_start
+    │       ├── daily_word_complete
+    │       ├── streak_maintained / streak_broken
+    │       ├── widget_tap
+    │       └── notification_opened (with type param)
+    │
+    └── app_remove (uninstall)</code></pre>
+<h3 id="missing-events-that-must-be-added-p0"><a class="anchor" href="#missing-events-that-must-be-added-p0">#</a> Eventos faltantes que deben agregarse (P0)</h3>
+<table><tbody>
+<tr><th>Evento</th><th>Por qué&#x27;Crítico</th></tr>
+<tr><td><code>lesson_video_start</code></td><td>Sepa dónde en la Lección 1 ocurre la caída del 30%</td></tr>
+<tr><td><code>lesson_pronunciation_start</code></td><td>Identificar si la pronunciación es el bloqueador</td></tr>
+<tr><td><code>hard_paywall_close</code></td><td>Realice un seguimiento de la tasa de rechazo del paywall por separado</td></tr>
+<tr><td><code>time_to_first_lesson</code></td><td>Mida las mejoras en el rendimiento del arranque en frío</td></tr>
+<tr><td><code>onboarding_screen_N_view</code></td><td>Caída granular por pantalla en nuevas incorporaciones</td></tr>
+<tr><td><code>widget_added</code> / <code>widget_removed</code></td><td>Correlacionar el uso de widgets con la retención</td></tr>
+<tr><td><code>streak_frozen</code></td><td>Seguimiento del uso de congelación de racha</td></tr>
+<tr><td><code>referral_accepted</code></td><td>Realice un seguimiento de las conversiones de referencias reales</td></tr>
+</tbody></table>
+<h3 id="current-analytics-gaps"><a class="anchor" href="#current-analytics-gaps">#</a> Brechas analíticas actuales</h3>
+<table><tbody>
+<tr><th>Lo que sabemos</th><th>Lo que hacemos&#x27;no lo sé</th></tr>
+<tr><td>Caída del 30 % entre el inicio y la finalización de la lección</td><td><em>Dónde</em> en la lección dejan caer (¿video? ¿Pronunciación? ¿Quiz?)</td></tr>
+<tr><td>El 90,5% cierra el paywall</td><td>Qué paywall (incorporación, post-lección o difícil)</td></tr>
+<tr><td>274K &quot;don&#x27;t agregar series&quot; eventos</td><td>¿Qué serie querían en su lugar?</td></tr>
+<tr><td>17 millones de notificaciones enviadas, 0,15% abiertas</td><td>cual notificacion <em>tipos</em> abrirse</td></tr>
+<tr><td>El tiempo de interacción disminuye a lo largo de los meses</td><td>¿Qué funciones retienen a los usuarios a largo plazo y qué características los desvían?</td></tr>
+</tbody></table>
+<hr>
+<h2 id="4-ab-testing-framework"><a class="anchor" href="#4-ab-testing-framework">#</a> 4. Marco de pruebas A/B</h2>
+<h3 id="macro-vs-micro-tests"><a class="anchor" href="#macro-vs-micro-tests">#</a> Pruebas macro versus micro</h3>
+<blockquote><strong>Error crítico:</strong> Pruebas &quot;micro&quot; Los cambios (color de botones, ajustes de copia) requieren un volumen masivo de usuarios para lograr significación estadística. <strong>Prueba &quot;macro&quot; cambios en su lugar.</strong></blockquote>
+<table><tbody>
+<tr><th>Tipo de prueba</th><th>Ejemplo</th><th>Impacto esperado</th><th>Volumen necesario</th></tr>
+<tr><td><strong>Macro</strong> ✅</td><td>Paywall duro versus paywall blando</td><td>25-50 % de oscilación de conversión</td><td>~1000 usuarios</td></tr>
+<tr><td><strong>Macro</strong> ✅</td><td>Incorporación de una sola página o de varias páginas</td><td>10-30% de oscilación de conversión</td><td>~2000 usuarios</td></tr>
+<tr><td><strong>Macro</strong> ✅</td><td>Paywall de vídeo versus paywall estático</td><td>5-20% de oscilación de conversión</td><td>~2000 usuarios</td></tr>
+<tr><td><strong>Macro</strong> ✅</td><td>Prueba de 3 días frente a prueba de 7 días</td><td>2-7% de diferencia de cancelación</td><td>~5000 usuarios</td></tr>
+<tr><td>Micro ❌</td><td>&quot;Empezar&quot; vs. &quot;Comenzar el viaje&quot; texto del botón</td><td>1-3% de oscilación</td><td>~50.000+ usuarios</td></tr>
+<tr><td>Micro ❌</td><td>Botón azul versus botón verde</td><td>&lt;1% de oscilación</td><td>~100.000+ usuarios</td></tr>
+</tbody></table>
+<h3 id="ab-test-prioritization-queue-for-wordbox"><a class="anchor" href="#ab-test-prioritization-queue-for-wordbox">#</a> Cola de priorización de pruebas A/B para Wordbox</h3>
+<table><tbody>
+<tr><th>#</th><th>Prueba</th><th>Hipótesis</th><th>Métrica primaria</th></tr>
+<tr><td>1</td><td>Paywall estricto en la Lección 4 frente a la ubicación actual</td><td>El paywall rígido aumentará la conversión en un 25%+</td><td>Tarifa de instalación a pago</td></tr>
+<tr><td>2</td><td>Incorporación ampliada (13 pantallas) frente al chat actual</td><td>El flujo extendido aumentará el inicio de la prueba en un 16%+</td><td>Tasa de inicio de prueba</td></tr>
+<tr><td>3</td><td>Transparencia del cronograma de prueba frente al paywall actual</td><td>El cronograma aumentará el inicio de juicios en un 46%</td><td>Tasa de inicio de prueba</td></tr>
+<tr><td>4</td><td>&quot;Sin compromiso, cancela en cualquier momento&quot; texto agregado</td><td>Aumentará la tasa de conversión</td><td>Tasa de inicio de prueba</td></tr>
+<tr><td>5</td><td>Visualización de precios predeterminados anuales versus precios actuales</td><td>El incumplimiento anual aumentará el LTV</td><td>ARPU/LTV</td></tr>
+<tr><td>6</td><td>Oferta de abandono de transacción (50% de descuento)</td><td>Captará entre el 5 y el 10 % de los cierres de muros de pago</td><td>Ingresos por instalación</td></tr>
+<tr><td>7</td><td>Prueba de 7 días frente a prueba de 3 días</td><td>7 días reducirán las cancelaciones entre un 5 y un 7 %</td><td>Tarifa de prueba a pago</td></tr>
+<tr><td>8</td><td>Cuadrícula de género de Netflix versus selección de estilo de chat</td><td>Grid reducirá el tiempo de incorporación en más de un 50%</td><td>Finalización de la incorporación</td></tr>
+<tr><td>9</td><td>Mensaje de revisión posterior a la incorporación frente al momento actual</td><td>Aumentará la tasa de revisión a más del 50 % de aceptación.</td><td>Volumen de calificación de la App Store</td></tr>
+<tr><td>10</td><td>Notificaciones de zanahoria matutina + palo vespertino</td><td>Mejorará la retención de D7 entre un 3 y un 5 %</td><td>retención D7</td></tr>
+</tbody></table>
+<h3 id="assisted-conversions-the-hidden-metric"><a class="anchor" href="#assisted-conversions-the-hidden-metric">#</a> &quot;Conversiones asistidas&quot; — La métrica oculta</h3>
+<ul>
+<li>Al probar nuevas pantallas de incorporación, no&#x27;No mires solo las compras inmediatas.</li>
+<li>A veces, una pantalla provoca una ligera caída en la participación, pero aumenta drásticamente la intención más adelante.</li>
+<li>Si las compras permanecen neutrales, mire <strong>&quot;conversiones asistidas&quot;</strong> como desempate</li>
+</ul>
+<hr>
+<h2 id="5-revenue-tracking-dashboard"><a class="anchor" href="#5-revenue-tracking-dashboard">#</a> 5. Panel de seguimiento de ingresos</h2>
+<h3 id="what-to-track-in-revenuecat"><a class="anchor" href="#what-to-track-in-revenuecat">#</a> Qué rastrear en RevenueCat</h3>
+<table><tbody>
+<tr><th>Métrico</th><th>Cadencia</th><th>Activador de acción</th></tr>
+<tr><td>MRR / ARR</td><td>A diario</td><td>si declina &gt;5% semana tras semana → investigar</td></tr>
+<tr><td>La prueba comienza por día</td><td>A diario</td><td>Si abandona → verifique los cambios de incorporación</td></tr>
+<tr><td>Conversión de prueba a pago</td><td>Semanalmente</td><td>Si es inferior al 50 % → investigar los motivos de abandono</td></tr>
+<tr><td>Tasa de reembolso</td><td>Semanalmente</td><td>Si aumenta → problema de calidad del contenido</td></tr>
+<tr><td>Fallos de facturación</td><td>A diario</td><td><code>revcat_trial_billing_issue</code>: 2,344 eventos → debe investigar</td></tr>
+<tr><td>LTV por cohorte</td><td>Mensual</td><td>Compare las cohortes de enero, febrero y marzo</td></tr>
+<tr><td>LTV por país</td><td>Mensual</td><td>Identificar los mercados de mayor valor para la orientación de UA</td></tr>
+<tr><td>LTV por canal de adquisición</td><td>Mensual</td><td>Sepa qué canal ofrece mejores usuarios</td></tr>
+</tbody></table>
+<h3 id="revenue-source-breakdown-current"><a class="anchor" href="#revenue-source-breakdown-current">#</a> Desglose de fuentes de ingresos (actual)</h3>
+<table><tbody>
+<tr><th>Fuente</th><th>Mensual</th><th>%</th><th>Oportunidad</th></tr>
+<tr><td>IAP (una sola vez)</td><td>$16,744</td><td>65,5%</td><td>Debería cambiar hacia las suscripciones</td></tr>
+<tr><td>Suscripciones</td><td>$11,138</td><td>34,5%</td><td>Crezca con un mejor paywall</td></tr>
+<tr><td>Ingresos publicitarios</td><td><strong>$0</strong></td><td>0%</td><td><strong>Potencial de $8-21K/mes</strong></td></tr>
+<tr><td>Ahorro Web2App</td><td>$0</td><td>0%</td><td><strong>$8K/mes</strong> ahorrado en comisión</td></tr>
+<tr><td><strong>Potencial total</strong></td><td><strong>$47-58K/mes</strong></td><td>—</td><td><strong>vs. $27,882 actuales</strong></td></tr>
+</tbody></table>
+<hr>
+<h2 id="6-competitive-intelligence-tracking"><a class="anchor" href="#6-competitive-intelligence-tracking">#</a> 6. Seguimiento de la inteligencia competitiva</h2>
+<h3 id="tools-cadence"><a class="anchor" href="#tools-cadence">#</a> Herramientas &amp; Cadencia</h3>
+<table><tbody>
+<tr><th>Actividad</th><th>Herramienta</th><th>Frecuencia</th></tr>
+<tr><td>Track Duolingo, Cake English, ingresos de Babbel</td><td>Sensor Tower</td><td>Mensual</td></tr>
+<tr><td>Supervise las clasificaciones de palabras clave de la App Store de la competencia</td><td>Sensor Tower / App Annie</td><td>Quincenal</td></tr>
+<tr><td>Captura de pantalla de los flujos de incorporación de competidores</td><td>Manual (descargar aplicaciones)</td><td>Trimestral</td></tr>
+<tr><td>Seguimiento de las estrategias de contenido de la competencia TikTok</td><td>Desplazamiento manual + Charla espía</td><td>Semanalmente</td></tr>
+<tr><td>Monitorear los cambios de precios de la competencia</td><td>Manual (comprobación de la App Store)</td><td>Mensual</td></tr>
+</tbody></table>
+<h3 id="key-competitors-to-track"><a class="anchor" href="#key-competitors-to-track">#</a> Competidores clave a seguir</h3>
+<table><tbody>
+<tr><th>Aplicación</th><th>Ingresos mensuales (est.)</th><th>Fortaleza clave</th></tr>
+<tr><td>Duolingo</td><td>~$33 millones/mes</td><td>Gamificación + rachas</td></tr>
+<tr><td>pastel ingles</td><td>~$500K/mes</td><td>Temas alineados con objetivos, clips de TV</td></tr>
+<tr><td>Babbel</td><td>~$5 millones/mes</td><td>Cursos estructurados</td></tr>
+<tr><td>Pingo</td><td>~$500K/mes</td><td>Aprendizaje de idiomas con IA</td></tr>
+<tr><td>Selva</td><td>~$80-100K/mes</td><td>Estudio de IA, árbol en crecimiento UX</td></tr>
+</tbody></table>
+<hr>
+<h2 id="7-education-app-benchmarks-reference"><a class="anchor" href="#7-education-app-benchmarks-reference">#</a> 7. Referencia de puntos de referencia de aplicaciones educativas</h2>
+<h3 id="retention-benchmarks"><a class="anchor" href="#retention-benchmarks">#</a> Puntos de referencia de retención</h3>
+<table><tbody>
+<tr><th>Periodo de tiempo</th><th>Promedio</th><th>Bien</th><th>Excepcional</th></tr>
+<tr><td>Día 1</td><td>20-25%</td><td>25-30%</td><td>35%+</td></tr>
+<tr><td>Día 7</td><td>8-12%</td><td>12-15%</td><td>20%+</td></tr>
+<tr><td>Día 30</td><td>3-5%</td><td>5-8%</td><td>10%+</td></tr>
+</tbody></table>
+<h3 id="monetization-benchmarks"><a class="anchor" href="#monetization-benchmarks">#</a> Puntos de referencia de monetización</h3>
+<table><tbody>
+<tr><th>Métrico</th><th>Promedio</th><th>Bien</th><th>Excepcional</th></tr>
+<tr><td>Instalación pagada</td><td>2-4%</td><td>5-10%</td><td>10%+</td></tr>
+<tr><td>Tasa de inicio de prueba</td><td>8-12%</td><td>15-20%</td><td>30%+</td></tr>
+<tr><td>De prueba a pago</td><td>30-40%</td><td>50%</td><td>55%+</td></tr>
+<tr><td>Rotación mensual</td><td>10-15%</td><td>8-10%</td><td>&lt;5%</td></tr>
+<tr><td>Gratis a pago (freemium)</td><td>2-3%</td><td>3-5%</td><td>5%+</td></tr>
+<tr><td>DAU/MAU</td><td>10-15%</td><td>15-20%</td><td>30%+</td></tr>
+</tbody></table>
+<h3 id="growth-benchmarks"><a class="anchor" href="#growth-benchmarks">#</a> Puntos de referencia de crecimiento</h3>
+<table><tbody>
+<tr><th>Métrico</th><th>Promedio</th><th>Bien</th><th>Excepcional</th></tr>
+<tr><td>% orgánico de instalaciones</td><td>30-50%</td><td>50-70%</td><td>70%+</td></tr>
+<tr><td>Tasa de conversión de referencias</td><td>5-10%</td><td>10-20%</td><td>20%+</td></tr>
+<tr><td>Tasa de revisión</td><td>0,5-1%</td><td>1-2%</td><td>3%+</td></tr>
+<tr><td>Factor K (coeficiente viral)</td><td>0,1-0,3</td><td>0,3-0,5</td><td>0,5+</td></tr>
+</tbody></table>
+  </main>
+</body>
+</html>

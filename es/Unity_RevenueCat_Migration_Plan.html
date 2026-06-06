@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unity Plan de migración: RevenueCat Ofertas dinámicas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">Todos los documentos</a></nav>
+    <h1 id="unity-migration-plan-revenuecat-dynamic-offerings"><a class="anchor" href="#unity-migration-plan-revenuecat-dynamic-offerings">#</a> Unity Plan de migración: RevenueCat Ofertas dinámicas</h1>
+<p><strong>Objetivo:</strong> Haga la transición del cliente Wordbox Unity para que no utilice codificación fija. <code>store_identifier</code> cadenas a dinámicas RevenueCat <code>Offerings</code> y <code>Packages</code>. Esto desbloquea la configuración remota del paywall, simplifica el desorden de más de 77 SKU y permite experimentos RevenueCat sin necesidad de actualizaciones de App Store/Play Store.</p>
+<h2 id="1-prerequisites-revenuecat-dashboard-setup"><a class="anchor" href="#1-prerequisites-revenuecat-dashboard-setup">#</a> 1. Requisitos previos (RevenueCat Configuración del panel)</h2>
+<p>Antes de cambiar cualquier código Unity, se debe actualizar la configuración del backend RevenueCat.</p>
+<ol>
+<li><strong>Crear derechos estandarizados:</strong></li>
+</ol>
+<ul>
+<li>Asegúrese de que exista un derecho (por ejemplo, <code>premium_access</code>) que otorga funciones completas de la aplicación.</li>
+</ul>
+<ol>
+<li><strong>Crear productos estandarizados (si no existen):</strong></li>
+</ol>
+<ul>
+<li>Cree productos base sin identificadores de descuento (por ejemplo, <code>wordbox_monthly_base</code>, <code>wordbox_annual_base</code>, <code>wordbox_lifetime_base</code>).</li>
+</ul>
+<ol>
+<li><strong>Crear una oferta (<code>Default_Paywall_2026</code>):</strong></li>
+</ol>
+<ul>
+<li>Ir a <strong>Ofrendas</strong> -&gt; <strong>Nueva oferta</strong>.</li>
+<li>Agregue paquetes utilizando los identificadores estándar RevenueCat:</li>
+<li><code>$rc_monthly</code> (Mapa a <code>wordbox_monthly_base</code>)</li>
+<li><code>$rc_annual</code> (Mapa a <code>wordbox_annual_base</code>)</li>
+<li><code>$rc_lifetime</code> (Mapa a <code>wordbox_lifetime_base</code>)</li>
+</ul>
+<ol>
+<li><strong>Establecer como actual:</strong> Colocar <code>Default_Paywall_2026</code> como el &quot;Oferta actual&quot;.</li>
+</ol>
+<h2 id="2-unity-code-changes-fetching-offerings"><a class="anchor" href="#2-unity-code-changes-fetching-offerings">#</a> 2. Unity Cambios de código: obtención de ofertas</h2>
+<p>Actualmente, es probable que la aplicación utilice <code>Purchases.Inst.GetProducts(string[] productIdentifiers, ...)</code>. Esto debe reemplazarse con la búsqueda de la oferta actual.</p>
+<p><strong>Patrón antiguo (codificado):</strong></p>
+<pre><code>string[] productIds = new string[] { 
+    &quot;apple_subscription_premium_ds25_monthly&quot;, 
+    &quot;apple_premium_fp_lifetime&quot; 
+};
+Purchases.Inst.GetProducts(productIds, (products, error) =&gt; {
+    // Populate UI
+});</code></pre>
+<p><strong>Nuevo patrón (ofertas dinámicas):</strong></p>
+<pre><code>public void FetchPaywallPackages()
+{
+    Purchases.Inst.GetOfferings((offerings, error) =&gt;
+    {
+        if (error != null)
+        {
+            Debug.LogError(&quot;Error fetching offerings: &quot; + error.Message);
+            // Show fallback UI or retry
+            return;
+        }
+
+        if (offerings.Current != null &amp;&amp; offerings.Current.AvailablePackages.Count &gt; 0)
+        {
+            // Successfully fetched the dynamic packages
+            PopulatePaywallUI(offerings.Current.AvailablePackages);
+        }
+        else
+        {
+            Debug.LogWarning(&quot;No current offering configured in RevenueCat.&quot;);
+        }
+    });
+}</code></pre>
+<h2 id="3-unity-code-changes-populating-the-ui"><a class="anchor" href="#3-unity-code-changes-populating-the-ui">#</a> 3. Unity Cambios de código: completar la interfaz de usuario</h2>
+<p>En lugar de vincular elementos de la interfaz de usuario a cadenas estáticas específicas, vincúlelos a los paquetes dentro del <code>Current</code> ofrenda.</p>
+<pre><code>private void PopulatePaywallUI(List&lt;RevenueCat.Package&gt; packages)
+{
+    foreach (var package in packages)
+    {
+        // RevenueCat standard package types
+        switch (package.PackageType)
+        {
+            case RevenueCat.PackageType.MONTHLY:
+                monthlyPriceText.text = package.StoreProduct.PriceString;
+                monthlyButton.onClick.AddListener(() =&gt; PurchasePackage(package));
+                break;
+
+            case RevenueCat.PackageType.ANNUAL:
+                annualPriceText.text = package.StoreProduct.PriceString;
+                annualButton.onClick.AddListener(() =&gt; PurchasePackage(package));
+                break;
+
+            case RevenueCat.PackageType.LIFETIME:
+                lifetimePriceText.text = package.StoreProduct.PriceString;
+                lifetimeButton.onClick.AddListener(() =&gt; PurchasePackage(package));
+                break;
+        }
+    }
+}</code></pre>
+<h2 id="4-unity-code-changes-making-a-purchase"><a class="anchor" href="#4-unity-code-changes-making-a-purchase">#</a> 4. Unity Cambios de código: realizar una compra</h2>
+<p>Reemplazar <code>Purchases.Inst.PurchaseProduct(productId, ...)</code> con <code>Purchases.Inst.PurchasePackage(package, ...)</code>. Usando <code>PurchasePackage</code> garantiza que RevenueCat realice un seguimiento correcto de la compra con respecto a la variante específica de oferta y experimento.</p>
+<pre><code>public void PurchasePackage(RevenueCat.Package packageToPurchase)
+{
+    Purchases.Inst.PurchasePackage(packageToPurchase, (product, purchaserInfo, userCancelled, error) =&gt;
+    {
+        if (error != null)
+        {
+            if (!userCancelled)
+            {
+                Debug.LogError(&quot;Purchase failed: &quot; + error.Message);
+                // Handle failure UI
+            }
+            return;
+        }
+
+        // Check if the purchase successfully unlocked the entitlement
+        if (purchaserInfo.Entitlements.Active.ContainsKey(&quot;premium_access&quot;))
+        {
+            Debug.Log(&quot;Purchase successful. Premium unlocked!&quot;);
+            UnlockPremiumFeatures();
+        }
+    });
+}</code></pre>
+<h2 id="5-rollout-strategy-qa"><a class="anchor" href="#5-rollout-strategy-qa">#</a> 5. Estrategia de implementación &amp; control de calidad</h2>
+<ol>
+<li><strong>Prueba de puesta en escena:</strong> Implemente el nuevo código en una pista de prueba interna TestFlight/Google Play Internal. Verifique que cambiando el &quot;Oferta actual&quot; en el panel RevenueCat actualiza inmediatamente los precios/productos que se muestran en la aplicación al reiniciar.</li>
+<li><strong>SKU codificados de eliminación gradual:</strong> No elimine inmediatamente los 77+ SKU antiguos de Apple/Google. Los suscriptores activos confían en ellos. Simplemente elimínelos de la lógica de visualización de la interfaz de usuario Unity.</li>
+<li><strong>Experimentación:</strong> Una vez implementado para el 100% de los usuarios, puede usar el panel RevenueCat para crear una nueva oferta (por ejemplo, <code>Paywall_Variant_B</code>) con diferentes precios y ejecute una prueba A/B a través de RevenueCat Experimentos sin tocar el código Unity nuevamente.</li>
+</ol>
+  </main>
+</body>
+</html>

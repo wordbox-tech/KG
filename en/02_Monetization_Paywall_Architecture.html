@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordbox: Monetization &amp; Paywall Architecture</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">All docs</a></nav>
+    <h1 id="wordbox-monetization-paywall-architecture"><a class="anchor" href="#wordbox-monetization-paywall-architecture">#</a> Wordbox: Monetization &amp; Paywall Architecture</h1>
+<blockquote><strong>Source:</strong> Research synthesized from YouTube Knowledge Bank Parts 1, 2 &amp; 3 (701 video sources)</blockquote>
+<table><tbody>
+<tr><th>&gt; <strong>Applied To:</strong> Wordbox English — Current Paywall Close Rate: 90.5%</th><th>Trial→Paid: 71%</th><th>77 fragmented SKUs</th></tr>
+</tbody></table>
+<hr>
+<h2 id="executive-summary"><a class="anchor" href="#executive-summary">#</a> Executive Summary</h2>
+<p>Wordbox has a <strong>paradox</strong>: Trial-to-paid conversion is excellent (71%), proving users who experience the product love it. But the 90.5% paywall close rate means the paywall is triggering too early and/or too aggressively. The fix is not a new paywall design — it&#x27;s <strong>restructuring when, how, and at what price the paywall appears</strong>.</p>
+<hr>
+<h2 id="1-hard-vs-soft-paywalls"><a class="anchor" href="#1-hard-vs-soft-paywalls">#</a> 1. Hard vs. Soft Paywalls</h2>
+<h3 id="what-the-research-says"><a class="anchor" href="#what-the-research-says">#</a> What The Research Says</h3>
+<table><tbody>
+<tr><th>App</th><th>Paywall Type</th><th>Result</th></tr>
+<tr><td>Stronger</td><td>Hard paywall (activated by accident)</td><td>+25% conversions overnight</td></tr>
+<tr><td>Sprout</td><td>Switched to hard paywall after onboarding quiz</td><td>+50% conversions</td></tr>
+<tr><td>PuffCount</td><td>Hard paywall requiring free trial commitment</td><td>20-25% conversion rate overnight</td></tr>
+<tr><td>Halo AI</td><td>Soft onboarding paywall + action-triggered hard paywall</td><td>16.5% conversion rate</td></tr>
+<tr><td>Adam Lidel&#x27;s portfolio</td><td>New onboarding + new paywall</td><td>Revenue jumped $10K → $50K/month</td></tr>
+</tbody></table>
+<h3 id="wordbox-recommendation-tiered-paywall-system"><a class="anchor" href="#wordbox-recommendation-tiered-paywall-system">#</a> Wordbox Recommendation: Tiered Paywall System</h3>
+<pre><code>┌─────────────────────────────────────────────────┐
+│ SOFT PAYWALL #1 (Post-Onboarding)               │
+│ • Dismissable (clear &quot;X&quot; button)                │
+│ • Captures high-intent impulse buyers           │
+│ • Shows trial timeline for trust                │
+│ • &quot;No commitment, cancel anytime&quot; near CTA      │
+└────────────────┬────────────────────────────────┘
+                 │ User taps X
+                 ▼
+┌─────────────────────────────────────────────────┐
+│ GUEST MODE → Lesson 1 (Free)                    │
+│ • Anonymous Firebase sign-in                    │
+│ • No account creation required                  │
+│ • User experiences full value                   │
+└────────────────┬────────────────────────────────┘
+                 │ Lesson 1 Complete
+                 ▼
+┌─────────────────────────────────────────────────┐
+│ SOFT PAYWALL #2 (Post-Value)                    │
+│ • Dismissable (clear &quot;X&quot; button)                │
+│ • User has now experienced the &quot;aha!&quot; moment    │
+│ • Higher conversion expected (proven value)     │
+└────────────────┬────────────────────────────────┘
+                 │ User taps X
+                 ▼
+┌─────────────────────────────────────────────────┐
+│ REFERRAL UNLOCK MODAL                           │
+│ &quot;Refer a friend, unlock the next level free!&quot;   │
+│ • Goal: viral loop + retention                  │
+└────────────────┬────────────────────────────────┘
+                 │ User taps X (Dismisses)
+                 ▼
+┌─────────────────────────────────────────────────┐
+│ FLASH SALE PAYWALL (Discount Offer)             │
+│ • Triggered if user refuses to refer a friend   │
+│ • Massive discount (50% off for 15 minutes)     │
+└────────────────┬────────────────────────────────┘
+                 │ User taps X
+                 ▼
+                 │ Lessons 2-3 + Boss Battle Free
+                 ▼
+┌─────────────────────────────────────────────────┐
+│ HARD PAYWALL (Lesson 4 Gate)                    │
+│ • NON-DISMISSABLE                               │
+│ • User must convert or leave                    │
+│ • Maximum sunk cost investment by this point    │
+└─────────────────────────────────────────────────┘</code></pre>
+<hr>
+<h2 id="2-paywall-design-principles"><a class="anchor" href="#2-paywall-design-principles">#</a> 2. Paywall Design Principles</h2>
+<h3 id="keep-it-visually-simple"><a class="anchor" href="#keep-it-visually-simple">#</a> Keep It Visually Simple</h3>
+<ul>
+<li>Paywalls with dense text and comparison tables <strong>underperform</strong></li>
+<li>A clean design with a simple &quot;Continue&quot; button beats descriptive buttons by <strong>up to 111%</strong></li>
+<li>Don&#x27;t overload with feature lists — show the app in action (short looping video or screenshots)</li>
+</ul>
+<h3 id="the-no-commitment-hack"><a class="anchor" href="#the-no-commitment-hack">#</a> The &quot;No Commitment&quot; Hack</h3>
+<p>Simply adding <strong>&quot;No commitment, cancel anytime&quot;</strong> near the CTA button is a proven psychological hack that consistently bumps conversion rates. Every paywall screen must include this text.</p>
+<h3 id="native-ui-matching"><a class="anchor" href="#native-ui-matching">#</a> Native UI Matching</h3>
+<ul>
+<li>Paywalls that mimic Apple&#x27;s native SwiftUI design language <strong>outperform</strong> highly stylized custom designs</li>
+<li>Borrows inherent trust from the iOS ecosystem</li>
+<li>Wordbox note: Since Wordbox is Unity-based, design paywalls to match the platform&#x27;s native look as closely as possible</li>
+</ul>
+<hr>
+<h2 id="3-trial-strategy"><a class="anchor" href="#3-trial-strategy">#</a> 3. Trial Strategy</h2>
+<h3 id="trial-timeline-transparency-the-blinkist-model"><a class="anchor" href="#trial-timeline-transparency-the-blinkist-model">#</a> Trial Timeline Transparency (&quot;The Blinkist Model&quot;)</h3>
+<p>Show a visual timeline on the paywall to combat &quot;trial anxiety&quot;:</p>
+<pre><code>Day 1          Day 5              Day 7
+  │              │                  │
+  ▼              ▼                  ▼
+🔓 Unlock    📧 We remind you    💳 Billing starts
+all features    to cancel if       ($24.99/year)
+               you want to</code></pre>
+<p><strong>Benchmark:</strong> Clear30 added trial reminders and saw <strong>+46% trial conversions</strong> and <strong>+48% revenue</strong>.</p>
+<h3 id="trial-length-7-days-3-days"><a class="anchor" href="#trial-length-7-days-3-days">#</a> Trial Length: 7 Days &gt; 3 Days</h3>
+<ul>
+<li>Pingo A/B tested 3-day vs 7-day trials</li>
+<li>3-day trial had <strong>5-7% higher cancellation rate</strong> (too compressed, users felt rushed)</li>
+<li>Internationally, 7-day trial converted <strong>2% higher</strong></li>
+<li><strong>Wordbox recommendation:</strong> Default to 7-day free trial</li>
+</ul>
+<hr>
+<h2 id="4-pricing-strategy"><a class="anchor" href="#4-pricing-strategy">#</a> 4. Pricing Strategy</h2>
+<h3 id="price-anchoring"><a class="anchor" href="#price-anchoring">#</a> Price Anchoring</h3>
+<p><strong>Anchor against real-world alternatives:</strong></p>
+<ul>
+<li>English tutoring classes: <strong>$30-80/hour</strong></li>
+<li>Language school enrollment: <strong>$500-2,000/year</strong></li>
+<li>Wordbox: <strong>$24.99/year</strong> = <strong>$2.08/month</strong> = <strong>less than a coffee</strong></li>
+</ul>
+<p>Display this comparison on the paywall. Clear30 anchored their $30/year subscription against the $55/week their users spent on weed, making the app feel like a financial win.</p>
+<h3 id="pricing-tiers-price-anchoring-structure"><a class="anchor" href="#pricing-tiers-price-anchoring-structure">#</a> Pricing Tiers (Price Anchoring Structure)</h3>
+<table><tbody>
+<tr><th>Tier</th><th>Price</th><th>Purpose</th><th>Trial</th></tr>
+<tr><td>Weekly</td><td>$4.99/week</td><td>Price anchor (makes annual look cheap)</td><td>3-day trial</td></tr>
+<tr><td>Monthly</td><td>$9.99/month</td><td>Secondary option</td><td>No trial (pushes toward annual)</td></tr>
+<tr><td><strong>Annual</strong></td><td><strong>$24.99/year</strong></td><td><strong>Default selection</strong> (highest LTV)</td><td><strong>7-day trial</strong></td></tr>
+<tr><td>Lifetime</td><td>$59.99 one-time</td><td>Cash flow + power users</td><td>No trial</td></tr>
+</tbody></table>
+<h3 id="key-pricing-tactics"><a class="anchor" href="#key-pricing-tactics">#</a> Key Pricing Tactics</h3>
+<ul>
+<li><strong>Default to annual:</strong> Make the annual plan the pre-selected option (Sunflower increased revenue massively this way)</li>
+<li><strong>Hide monthly behind &quot;View all plans&quot;:</strong> Pingo hides monthly entirely behind a secondary button with no free trial</li>
+<li><strong>Show price as monthly breakdown:</strong> Display &quot;$2.08/month&quot; instead of &quot;$24.99/year&quot; — feels more authentic than .99 pricing</li>
+<li><strong>Massive discount on annual:</strong> Offer 40% off annual plan (strikethrough the original price)</li>
+<li><strong>Yearly Plan Trial Test:</strong> A/B test offering a free trial for the yearly plan only, focusing on the highest-value package. We can also consider limiting the trial offer to selected markets only.</li>
+<li><strong>Price Increase Test:</strong> Consider increasing pricing by 10–15%, as the current pricing is still relatively cheap compared to the value provided.</li>
+</ul>
+<h3 id="vietnamese-dong-bug-p0"><a class="anchor" href="#vietnamese-dong-bug-p0">#</a> Vietnamese Dong Bug (P0)</h3>
+<ul>
+<li>The lifetime plan price is currently incorrect for VND currency</li>
+<li>Audit <code>CommandGetPremiumScreenInformation.cs</code></li>
+<li>Pull prices from the IAP store&#x27;s localized price, not manual formatting</li>
+</ul>
+<hr>
+<h2 id="5-transaction-abandonment-system"><a class="anchor" href="#5-transaction-abandonment-system">#</a> 5. Transaction Abandonment System</h2>
+<p>When a user hits &quot;X&quot; to close any paywall, <strong>do not let them leave quietly</strong>.</p>
+<h3 id="abandonment-offer-flow"><a class="anchor" href="#abandonment-offer-flow">#</a> Abandonment Offer Flow</h3>
+<pre><code>User taps X on paywall
+        │
+        ▼
+┌─────────────────────────────────────┐
+│ TRANSACTION ABANDONMENT SCREEN      │
+│                                     │
+│ &quot;Wait! Special offer just for you&quot;  │
+│                                     │
+│ Annual Plan: $24.99 → $12.49/year   │
+│        (50% OFF — today only)       │
+│                                     │
+│ [Get This Deal]                     │
+│                                     │
+│ No thanks, I&#x27;ll pay full price later│
+└─────────────────────────────────────┘</code></pre>
+<h3 id="discount-guidelines"><a class="anchor" href="#discount-guidelines">#</a> Discount Guidelines</h3>
+<ul>
+<li><strong>Conservative:</strong> 25-33% off (avoids cheapening the brand)</li>
+<li><strong>Aggressive:</strong> 50-80% off (captures impulse buyers, higher conversion)</li>
+<li><strong>Wordbox recommendation:</strong> Start at 50% off annual plan on first abandonment</li>
+</ul>
+<h3 id="trial-toggle-rizz-model"><a class="anchor" href="#trial-toggle-rizz-model">#</a> Trial Toggle (Rizz Model)</h3>
+<p>Offer users the illusion of choice:</p>
+<ul>
+<li><strong>Default:</strong> 7-day free trial at $24.99/year</li>
+<li><strong>Toggle:</strong> &quot;Skip free trial&quot; → Direct purchase at $19.99/year (20% discount for immediate commitment)</li>
+</ul>
+<p>This makes users feel they discovered a hack, increasing conversion.</p>
+<hr>
+<h2 id="6-lifetime-deals-ltd-strategy"><a class="anchor" href="#6-lifetime-deals-ltd-strategy">#</a> 6. Lifetime Deals (LTD Strategy)</h2>
+<h3 id="when-to-use"><a class="anchor" href="#when-to-use">#</a> When To Use</h3>
+<ul>
+<li><strong>Launch phase:</strong> Generate immediate cash flow</li>
+<li><strong>Early adopter acquisition:</strong> LTD buyers are your most committed beta testers</li>
+<li><strong>Feedback engine:</strong> LTD buyers report bugs and give brutal feedback instead of churning silently</li>
+</ul>
+<h3 id="benchmark-results"><a class="anchor" href="#benchmark-results">#</a> Benchmark Results</h3>
+<table><tbody>
+<tr><th>App</th><th>LTD Structure</th><th>Result</th></tr>
+<tr><td>Floa (yoga)</td><td>3-tier: $109 / $199 / $349</td><td><strong>$120,000 in 24 hours</strong></td></tr>
+<tr><td>Save Wise</td><td>Offered lifetime option</td><td>97% of revenue from LTD</td></tr>
+<tr><td>Sheets Resume</td><td>$99 lifetime (sweet spot)</td><td>$20,000 in month 2</td></tr>
+</tbody></table>
+<h3 id="wordbox-ltd-strategy"><a class="anchor" href="#wordbox-ltd-strategy">#</a> Wordbox LTD Strategy</h3>
+<ul>
+<li><strong>Price:</strong> $59.99 lifetime (current) — consider testing $79.99 or $99.99</li>
+<li><strong>Limited window:</strong> Restrict LTD to a strict 5-7 day window per promotion to force purchasing decisions</li>
+<li><strong>Tiered anchoring:</strong> Offer 2-3 LTD tiers where lower tiers anchor users toward the highest</li>
+<li><strong>Terms:</strong> Must show Terms of Use for lifetime membership (currently missing — P0 compliance issue)</li>
+</ul>
+<hr>
+<h2 id="7-revenuecat-migration-replacing-unity-iap"><a class="anchor" href="#7-revenuecat-migration-replacing-unity-iap">#</a> 7. RevenueCat Migration (Replacing Unity IAP)</h2>
+<h3 id="current-problem"><a class="anchor" href="#current-problem">#</a> Current Problem</h3>
+<ul>
+<li>77 fragmented SKUs (e.g., <code>premium_ds70_lifetime</code>)</li>
+<li>Unity IAP hardcoded product catalog</li>
+<li>RevenueCat only used for login/sync, not for driving paywalls</li>
+<li>Cannot A/B test pricing without app updates</li>
+</ul>
+<h3 id="migration-requirements"><a class="anchor" href="#migration-requirements">#</a> Migration Requirements</h3>
+<ol>
+<li><strong>Implement <code>GetOfferings()</code> API</strong> — Replace Unity <code>ProductsCatalogSO</code> with dynamic RevenueCat Offerings</li>
+<li><strong>Deprecate hardcoded SKUs</strong> — Remove all hardcoded suffix strings from <code>IAPHandler.cs</code></li>
+<li><strong>Map standard packages:</strong> <code>$rc_monthly</code>, <code>$rc_annual</code>, <code>$rc_lifetime</code> → UI</li>
+<li><strong>Enable Superwall integration</strong> — For remote paywall A/B testing without app updates</li>
+</ol>
+<h3 id="ab-testing-infrastructure-post-migration"><a class="anchor" href="#ab-testing-infrastructure-post-migration">#</a> A/B Testing Infrastructure (Post-Migration)</h3>
+<p>With RevenueCat + Superwall, you can test:</p>
+<ul>
+<li>Hard paywall vs. soft paywall placement</li>
+<li>Single-page vs. multi-page paywall flows</li>
+<li>Different price points per geography</li>
+<li>Trial lengths (3-day vs 7-day vs no trial)</li>
+<li>Video paywalls vs. static paywalls</li>
+</ul>
+<p><strong>Benchmark:</strong> Migo increased conversion from <strong>0.5% → 8%</strong> with ~10 paywall/onboarding experiments.</p>
+<hr>
+<h2 id="8-conversion-rate-benchmarks"><a class="anchor" href="#8-conversion-rate-benchmarks">#</a> 8. Conversion Rate Benchmarks</h2>
+<h3 id="what-good-looks-like"><a class="anchor" href="#what-good-looks-like">#</a> What &quot;Good&quot; Looks Like</h3>
+<table><tbody>
+<tr><th>Metric</th><th>Minimum</th><th>Good</th><th>Exceptional</th></tr>
+<tr><td>Install-to-Paid (US)</td><td>4%</td><td>10%</td><td>15%+</td></tr>
+<tr><td>Trial Start Rate</td><td>10%</td><td>15%</td><td>34% (Claim app)</td></tr>
+<tr><td>Trial-to-Paid</td><td>30%</td><td>50%</td><td>55%+ (Claim app)</td></tr>
+<tr><td>Download-to-Trial</td><td>10%</td><td>20%</td><td>43% (Prayer Lock)</td></tr>
+</tbody></table>
+<h3 id="wordbox-current-state"><a class="anchor" href="#wordbox-current-state">#</a> Wordbox Current State</h3>
+<table><tbody>
+<tr><th>Metric</th><th>Current</th><th>Target</th></tr>
+<tr><td>Paywall close rate</td><td>90.5%</td><td>&lt;70%</td></tr>
+<tr><td>Paywall-to-trial start</td><td>8.2% (26,240/322,031)</td><td>15%+</td></tr>
+<tr><td>Trial-to-paid</td><td>71% ✅</td><td>Maintain</td></tr>
+<tr><td>Trial billing issues</td><td>2,344 events</td><td>Near zero</td></tr>
+<tr><td>Lifetime buy success rate</td><td>28.1% (of attempts)</td><td>40%+</td></tr>
+</tbody></table>
+<hr>
+<h2 id="9-sign-in-binding-architecture"><a class="anchor" href="#9-sign-in-binding-architecture">#</a> 9. Sign-In Binding Architecture</h2>
+<h3 id="critical-rule-sign-in-only-on-conversion"><a class="anchor" href="#critical-rule-sign-in-only-on-conversion">#</a> Critical Rule: Sign-In ONLY on Conversion</h3>
+<pre><code>User purchases on ANY paywall
+        │
+        ▼
+Payment confirmed (IAPHandler.cs callback)
+        │
+        ▼
+Present Sign-In / Account Creation modal
+(Apple / Google / Email)
+        │
+        ▼
+Link anonymous Firebase account to new identity
+        │
+        ▼
+Bind purchase to persistent account via RevenueCat
+        │
+        ▼
+Premium User → Main Feed</code></pre>
+<ul>
+<li><strong>Never</strong> show sign-in before payment</li>
+<li><strong>Never</strong> require account creation for free users</li>
+<li>Use existing <code>CommandLoginAccountGuest.cs</code> for anonymous Firebase sign-in</li>
+<li>On 2nd app open, show dismissable &quot;Save your progress&quot; modal (fire once per session only)</li>
+</ul>
+<hr>
+<h2 id="10-pricing-display-audit-checklist"><a class="anchor" href="#10-pricing-display-audit-checklist">#</a> 10. Pricing Display Audit Checklist</h2>
+<table><tbody>
+<tr><th>Item</th><th>Status</th><th>Action</th></tr>
+<tr><td>VND lifetime price incorrect</td><td>🔴 Bug</td><td>Audit <code>CommandGetPremiumScreenInformation.cs</code></td></tr>
+<tr><td>8+ price points visible on App Store</td><td>🟡 Confusion</td><td>Consolidate to max 3-4 active SKUs</td></tr>
+<tr><td>&quot;Membership&quot; vs &quot;Subscription&quot; terminology</td><td>🟡 Inconsistent</td><td>Standardize to &quot;Subscription&quot; everywhere</td></tr>
+<tr><td>T&amp;C links for lifetime membership</td><td>🔴 Missing</td><td>Add immediately (compliance risk)</td></tr>
+<tr><td>Currency formatting per locale</td><td>🟡 Unknown</td><td>Pull from IAP store&#x27;s localized price, not manual format</td></tr>
+</tbody></table>
+  </main>
+</body>
+</html>

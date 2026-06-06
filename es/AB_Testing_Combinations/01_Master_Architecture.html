@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordbox Pruebas A/B: Arquitectura maestra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="../index.html">Todos los documentos</a></nav>
+    <h1 id="wordbox-ab-testing-master-architecture"><a class="anchor" href="#wordbox-ab-testing-master-architecture">#</a> Wordbox Pruebas A/B: Arquitectura maestra</h1>
+<blockquote><strong>Objetivo:</strong> Pruebe sistemáticamente combinaciones de estrategias de incorporación, monetización, retención y publicidad para Wordbox para maximizar el LTV y la retención del día 1 sin generar ruido estadístico.</blockquote>
+<hr>
+<h2 id="1-the-statistical-reality-of-ab-testing"><a class="anchor" href="#1-the-statistical-reality-of-ab-testing">#</a> 1. La realidad estadística de las pruebas A/B</h2>
+<p>Wordbox actualmente tiene aproximadamente ~2000 DAU. </p>
+<p><strong>Regla #1:</strong> No podemos probar 50 combinaciones a la vez. Para alcanzar significación estadística con una base de usuarios más pequeña, debemos ejecutar <strong>Pruebas macro</strong> (grandes cambios estructurales) antes de las micropruebas (colores de botones, copia).</p>
+<h3 id="minimum-detectable-effect-mde-rules"><a class="anchor" href="#minimum-detectable-effect-mde-rules">#</a> Reglas de efecto mínimo detectable (MDE)</h3>
+<ul>
+<li><strong>+20% de mejora esperada</strong> → Se necesitan ~1500 usuarios por variante (se necesitan ~2 días para probar 2 variantes).</li>
+<li><strong>+2% de mejora esperada</strong> → Se necesitan ~150 000 usuarios por variante (tarda ~5 meses).</li>
+<li><strong>Conclusión:</strong> Solo realizaremos pruebas con el objetivo de mejorar más del 20 % hasta que las métricas de referencia se estabilicen.</li>
+</ul>
+<hr>
+<h2 id="2-the-4-phase-testing-roadmap"><a class="anchor" href="#2-the-4-phase-testing-roadmap">#</a> 2. La hoja de ruta de pruebas de cuatro fases</h2>
+<p>Aislaremos variables fase por fase para no&#x27;No contaminar los datos.</p>
+<table><tbody>
+<tr><th>Fase</th><th>Área de enfoque</th><th>Métrica primaria</th><th>Periodo de tiempo</th></tr>
+<tr><td><strong>Fase 1</strong></td><td>Duración de la incorporación &amp; Temporización del paywall</td><td>% de instalación a pago</td><td>Semanas 1-3</td></tr>
+<tr><td><strong>Fase 2</strong></td><td>Duración de la prueba &amp; Precios</td><td>% de prueba a pago</td><td>Semanas 4-6</td></tr>
+<tr><td><strong>Fase 3</strong></td><td>Densidad de monetización de anuncios</td><td>ARPU (usuarios gratuitos)</td><td>Semanas 7-9</td></tr>
+<tr><td><strong>Fase 4</strong></td><td>Bucles de retención</td><td>Retención D1 / D7</td><td>Semanas 10-12</td></tr>
+</tbody></table>
+<hr>
+<h2 id="3-remote-config-infrastructure-superwall-firebase"><a class="anchor" href="#3-remote-config-infrastructure-superwall-firebase">#</a> 3. Infraestructura de configuración remota (Superwall + Firebase)</h2>
+<p>Para ejecutar estas combinaciones sin esperar los ciclos de revisión de Apple App Store, debemos diseñar cuidadosamente las cargas útiles de Firebase Remote Config y Superwall.</p>
+<h3 id="required-json-payload-structure"><a class="anchor" href="#required-json-payload-structure">#</a> Estructura de carga útil JSON requerida</h3>
+<pre><code>{
+  &quot;active_ab_test&quot;: &quot;onboarding_paywall_phase_1&quot;,
+  &quot;variant&quot;: &quot;B&quot;,
+  &quot;onboarding_type&quot;: &quot;extended_visual&quot;,
+  &quot;paywall_1_placement&quot;: &quot;post_onboarding&quot;,
+  &quot;paywall_1_type&quot;: &quot;soft&quot;,
+  &quot;paywall_2_placement&quot;: &quot;lesson_4&quot;,
+  &quot;trial_length_days&quot;: 7,
+  &quot;ad_density&quot;: &quot;none&quot;,
+  &quot;retention_loop&quot;: &quot;control&quot;
+}</code></pre>
+<p>Cada lanzamiento de la aplicación recuperará esta carga útil y configurará el embudo dinámicamente.</p>
+<hr>
+<h2 id="4-test-isolation-protocol"><a class="anchor" href="#4-test-isolation-protocol">#</a> 4. Protocolo de aislamiento de prueba</h2>
+<p>Cuando se está ejecutando la Fase 1, todas las variables en las Fases 2, 3 y 4 DEBEN permanecer bloqueadas en el &quot;Control&quot; estado (estado actual de la aplicación). </p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordbox: PRD de Crecimiento Integral (V3)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">Todos los documentos</a></nav>
+    <h1 id="wordbox-comprehensive-growth-prd-v3"><a class="anchor" href="#wordbox-comprehensive-growth-prd-v3">#</a> Wordbox: PRD de Crecimiento Integral (V3)</h1>
+<p><strong>Versión:</strong> 3.0 (Auditoría post-código)</p>
+<p><strong>Objetivo:</strong> Elimine las fugas críticas del embudo, reduzca la latencia y establezca una arquitectura de monetización escalable para impulsar los ingresos brutos de ~$36 000 a $100 000 al mes.</p>
+<p><strong>Métricas clave objetivo:</strong> Retención del día 1 (actualmente 13,6%), conversión de paywall (actualmente 9,5%), finalización de la incorporación.</p>
+<hr>
+<h2 id="priority-1-eliminating-onboarding-friction-latency-p0"><a class="anchor" href="#priority-1-eliminating-onboarding-friction-latency-p0">#</a> Prioridad 1: eliminar la fricción de incorporación &amp; Latencia (P0)</h2>
+<p><em>Actualmente, el embudo está roto en la parte superior. 26.000 usuarios abandonan antes de comenzar una lección debido a latencia, bloqueo prematuro y errores de UX.</em></p>
+<h3 id="11-the-complete-user-funnel-remote-config-driven"><a class="anchor" href="#11-the-complete-user-funnel-remote-config-driven">#</a> 1.1 El embudo de usuario completo (controlado por configuración remota)</h3>
+<p><strong>Problema:</strong> La aplicación obliga a los usuarios a iniciar sesión inmediatamente después de la incorporación, lo que provoca un abandono masivo (caída de 26K). El inicio de sesión solo debe activarse cuando tenga un propósito (asegurar una compra).</p>
+<p><strong>Realidad de la auditoría de código:</strong> El orden de incorporación y los bloques de chat están completamente controlados por Firebase Remote Config (<code>onboarding_screens</code> y <code>onboarding_chat_blocks</code>). El modo invitado ya existe en el código base (<code>CommandLoginAccountGuest.cs</code>).</p>
+<p><strong>El Funnel (Paso a Paso):</strong></p>
+<pre><code>flowchart TD
+    A[App Open / Splash] --&gt; B[Onboarding Questionnaire]
+    B --&gt; C[&quot;🔒 SOFT PAYWALL #1\n(Post-Onboarding)&quot;]
+    C --&gt;|User Pays| D[&quot;✅ Sign-In / Create Account\n(to secure purchase)&quot;]
+    D --&gt; E[Premium User → Main Feed]
+    C --&gt;|User Taps X| F[&quot;Guest Mode\n(Anonymous Firebase Sign-In)&quot;]
+    F --&gt; G[Lesson 1 - Free]
+    G --&gt; H[Lesson 1 Complete → Score Screen]
+    H --&gt; I[&quot;🔒 SOFT PAYWALL #2\n(Post-Lesson 1)&quot;]
+    I --&gt;|User Pays| J[&quot;✅ Sign-In / Create Account\n(to secure purchase)&quot;]
+    J --&gt; E
+    I --&gt;|User Taps X| K[&quot;🎁 Referral Unlock Modal\n&#x27;Refer a friend, unlock the next level free!&#x27;&quot;]
+    K --&gt;|User Shares| L[Lesson 2 Unlocked - Free]
+    K --&gt;|User Dismisses| M[&quot;🔒 FLASH SALE PAYWALL\n(Discount Offer)&quot;]
+    M --&gt;|User Pays| J
+    M --&gt;|User Taps X| L
+    L --&gt; N[Lessons 2-3 + Boss Battle - Free]
+    N --&gt; O[&quot;🔒 HARD PAYWALL\n(Lesson 4 Gate)&quot;]
+    O --&gt;|User Pays| J
+    O --&gt;|Cannot Dismiss| P[User Must Convert or Churn]
+
+    subgraph &quot;RETURNING GUEST (2nd App Open)&quot;
+        Q[App Re-Open / Splash] --&gt;|Guest detected\nisAnonymous == true| R[&quot;🔑 Login / Create Account Modal\n&#x27;Save your progress!&#x27;&quot;]
+        R --&gt;|User Signs In| S[Resume at last lesson]
+        R --&gt;|User Skips| T[Resume as Guest]
+    end</code></pre>
+<p><strong>Requisitos:</strong></p>
+<ol>
+<li><strong>Paywall suave n.º 1 (posterior a la incorporación):</strong> Inmediatamente después de que finalice el cuestionario de incorporación, muestre el paywall. Esto captura a compradores impulsivos con alta intención. Debe tener una clara &quot;X&quot; para despedir.</li>
+<li><strong>Iniciar sesión solo en la conversión:</strong> Si el usuario compra en <em>cualquier</em> paywall, activa el flujo de inicio de sesión/creación de cuenta inmediatamente después del pago para vincular la compra a una cuenta persistente. NO muestre el inicio de sesión antes del pago.</li>
+<li><strong>Reserva del modo invitado:</strong> Si el usuario descarta Paywall #1, use el existente <code>CommandLoginAccountGuest.cs</code> Firebase anónimo inicia sesión para colocarlos directamente en la Lección 1. No es necesario crear una cuenta.</li>
+<li><strong>Paywall suave n.° 2 (posterior a la lección 1):</strong> Después de que el usuario complete la Lección 1 y vea su pantalla de puntuación/resumen, vuelva a mostrar el paywall. El usuario ahora ha experimentado valor. Debe tener una clara &quot;X&quot; para despedir.</li>
+<li><strong>Desbloqueo de referencia en Paywall #2 Rechazo:</strong> Si el usuario toca &quot;X&quot; en Paywall #2, active el modo Desbloqueo de referencia: <em>&quot;¿Aún no estás listo? ¡Recomienda a un amigo y desbloquea el siguiente nivel gratis!&quot;</em> con una CTA de hoja para compartir nativa. Recompense tanto al referente (+1 nivel gratuito) como al referido (+1 nivel gratuito en la instalación).</li>
+<li><strong>Paywall de venta flash (respaldo de referencia):</strong> Si el usuario descarta el modo de referencia sin compartirlo, active un paywall de venta flash (por ejemplo, 50 % de descuento durante 15 minutos). Si descartan esto también, continuarán como invitados hasta las Lecciones 2 y 3 y su primera Batalla contra Jefes.</li>
+<li><strong>Paywall duro (Lección 4):</strong> Al comienzo de la Lección 4, muestre un paywall fijo no descartable. El usuario debe convertirse o abandonar.</li>
+<li><strong>Segunda aplicación abierta → Solicitud de inicio de sesión:</strong> En el próximo lanzamiento de la aplicación, <code>CommandAutoLogin</code> detecta al usuario como un invitado anónimo Firebase (<code>FirebaseAuth.DefaultInstance.CurrentUser.IsAnonymous == true</code>). En lugar de reanudar silenciosamente, muestre un modo de inicio de sesión descartable: <em>&quot;¡Crea una cuenta para guardar tu progreso!&quot;</em> con Apple/Google/opciones de inicio de sesión de correo electrónico y una &quot;Saltar&quot; botón. Si el usuario inicia sesión, vincule la cuenta anónima a la nueva identidad. Si se saltan, reanudar como invitado. Este mensaje se activa sólo una vez por sesión; no vuelva a mostrarse en aperturas posteriores si ya se omitió.</li>
+<li><strong>Implementación de configuración remota:</strong> Utilice las claves de configuración remota Firebase <code>onboarding_screens</code> y <code>hard_paywall_from_pathway</code> orquestar esto sin una actualización de la aplicación siempre que sea posible.</li>
+</ol>
+<h3 id="11b-the-splash-screen-wipe-bug-p0"><a class="anchor" href="#11b-the-splash-screen-wipe-bug-p0">#</a> 1.1b El error de limpieza de la pantalla de bienvenida (P0)</h3>
+<p><strong>Problema:</strong> La pantalla de presentación de 6 segundos contiene un error fatal para los usuarios desconectados.</p>
+<p><strong>Realidad de la auditoría de código:</strong> Si <code>FirebaseAuth.DefaultInstance.CurrentUser == null</code> durante el inicio, la aplicación llama <code>PlayerPrefs.DeleteAll()</code> antes de enviar al usuario a la incorporación. Esto borra indiscriminadamente todas las preferencias locales (configuraciones regionales, configuraciones en caché, notificaciones).</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li><strong>Limitar el alcance:</strong> Eliminar <code>PlayerPrefs.DeleteAll()</code>. Solo borre claves de autenticación/sesión específicas durante el cierre de sesión para conservar el estado de la aplicación no relacionada.</li>
+</ul>
+<h3 id="12-zero-latency-onboarding"><a class="anchor" href="#12-zero-latency-onboarding">#</a> 1.2 Incorporación de latencia cero</h3>
+<p><strong>Problema:</strong> La pantalla de presentación de 6 segundos y los retrasos de incorporación de 14 segundos acaban con el impulso. Las voces en off se obtienen en tiempo real, lo que bloquea la interacción con la interfaz de usuario.</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li><strong>Audio asincrónico:</strong> Todas las voces en off durante la incorporación deben reproducirse de forma asincrónica en segundo plano. El usuario debe poder tocar/progresar sin esperar el audio.</li>
+<li><strong>Repliegue silencioso:</strong> Si el audio no se carga en 500 ms, falle en silencio y continúe con solo texto.</li>
+<li><strong>Migración a Addressables:</strong> La auditoría confirmó que no se utilizaba <code>Addressables.LoadAssetAsync</code>. Los activos pesados ​​actualmente utilizan sincrónico <code>Resources.Load</code> o Medios remotos. Migre los activos principales de la interfaz de usuario a Unity Addressables para reducir drásticamente el inicio en frío. &lt; 2,5 segundos.</li>
+</ul>
+<h3 id="13-netflix-style-genre-grid"><a class="anchor" href="#13-netflix-style-genre-grid">#</a> 1.3 Cuadrícula de géneros estilo Netflix</h3>
+<p><strong>Problema:</strong> El &quot;estilo chat&quot; La selección de género de IA es lenta, tiene errores (fuga de relleno/traducción) y obliga a los usuarios a leer en lugar de tocar.</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li><strong>Cuadrícula visual:</strong> Reemplace el flujo de chat con una cuadrícula visual responsiva de selección múltiple (por ejemplo, Comedia, Drama, Ciencia ficción, Acción).</li>
+<li><strong>Objetivo de 3 segundos:</strong> El usuario debería poder seleccionar sus géneros y presionar &quot;Continuar&quot; en menos de 3 segundos.</li>
+<li><strong>Filtrado estricto:</strong> Cuando un usuario selecciona un género, el backend (Neo4j) debe aplicarlo estrictamente. (Arreglando los 274.000 &quot;saltar&quot; eventos).</li>
+</ul>
+<h3 id="14-gift-box-tap-target-ux-fix"><a class="anchor" href="#14-gift-box-tap-target-ux-fix">#</a> 1.4 Caja de regalo Tap Target UX Fix</h3>
+<p><strong>Problema:</strong> Hay un error menor de UX con la caja de regalo de incorporación/retención. Si los usuarios no tocan con mucha precisión el cuadro, este no se abre.</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li><strong>Aumentar el área objetivo del toque:</strong> Amplíe el cuadro de impacto/colisionadores del activo de interacción de la caja de regalo en al menos un 150 %. </li>
+<li><strong>Comentarios visuales:</strong> Asegúrese de que se reproduzca una animación distintiva de presión/escala al tocar para proporcionar información visual clara, incluso si el toque está ligeramente descentrado.</li>
+</ul>
+<hr>
+<h2 id="priority-2-fixing-content-quality-journey-alignment-p0"><a class="anchor" href="#priority-2-fixing-content-quality-journey-alignment-p0">#</a> Prioridad 2: arreglar la calidad del contenido &amp; Alineación del recorrido (P0)</h2>
+<p><em>La conversión de prueba es alta (71%), pero los usuarios abandonan y solicitan reembolsos porque la experiencia de aprendizaje principal parece demasiado corta y desconectada de los objetivos de incorporación.</em></p>
+<h3 id="21-immersion-via-longer-video-clips"><a class="anchor" href="#21-immersion-via-longer-video-clips">#</a> 2.1 Inmersión a través de videoclips más largos</h3>
+<p><strong>Problema:</strong> Los clips actuales de 3 segundos son demasiado cortos para que los usuarios comprendan completamente el contexto del vocabulario o se conecten con la escena de la película, lo que genera comentarios de reembolso sobre expectativas no cumplidas.</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li><strong>10-15 Segundo Estándar:</strong> La lógica de generación de clips de backend debe extraer segmentos de 10 a 15 segundos para permitir un aprendizaje contextual inmersivo.</li>
+<li><strong>Búfers de contexto:</strong> Asegúrese de que el clip incluya la oración completa que contiene la palabra del vocabulario, además de un buffer narrativo claro antes y después para que la escena se entienda completamente.</li>
+</ul>
+<h3 id="22-goal-aligned-topic-curriculum-cake-english-model"><a class="anchor" href="#22-goal-aligned-topic-curriculum-cake-english-model">#</a> 2.2 Plan de estudios temático alineado con objetivos (modelo Cake English)</h3>
+<p><strong>Problema:</strong> El viaje de aprendizaje se siente desconectado. Las lecciones no se alinean con los objetivos personales que los usuarios seleccionaron durante la incorporación (por ejemplo, entrevistas de trabajo, viajes, reuniones, citas).</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li><strong>Categorización de temas basada en intereses:</strong> Reestructurar el árbol curricular. Incluso con un número limitado de lecciones, organícelas en temas claros y con objetivos específicos (p. ej., &quot;inglés para citas,&quot; &quot;reuniones de negocios,&quot; &quot;Supervivencia en viajes&quot;).</li>
+<li><strong>Rutas seleccionadas por el usuario:</strong> Después de la incorporación, dirija al usuario directamente a su tema principal mientras mantiene otros temas disponibles para elegir libremente. Referencia <em>pastel ingles</em> para la alineación del tema de la interfaz de usuario.</li>
+</ul>
+<hr>
+<h2 id="priority-3-the-monetization-architecture-p0"><a class="anchor" href="#priority-3-the-monetization-architecture-p0">#</a> Prioridad 3: La arquitectura de monetización (P0)</h2>
+<p><em>La aplicación tiene 77 SKU RevenueCat fragmentados, una tasa de cierre del paywall del 90,5 % y errores de localización/precios en monedas de primer nivel.</em></p>
+<h3 id="31-paywall-trigger-points-sign-in-binding"><a class="anchor" href="#31-paywall-trigger-points-sign-in-binding">#</a> 3.1 Puntos de activación del paywall &amp; Enlace de inicio de sesión</h3>
+<p><strong>Problema:</strong> Actualmente, el paywall se activa inmediatamente después de iniciar sesión como una parada forzada, y el inicio de sesión está desacoplado de la intención de compra.</p>
+<p><strong>Realidad de la auditoría de código:</strong> Los activadores del paywall se controlan mediante claves de Remote Config (<code>hard_paywall_enabled</code>, <code>hard_paywall_from_pathway</code>, <code>show_premium_ad_before_lesson</code>). El flujo de compra pasa <code>IAPHandler.cs</code> → Firestore escribir → backend <code>setpremium</code> punto final.</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li>Consolide toda la lógica de activación del paywall para que coincida con el embudo definido en la Sección 1.1 (Post-Incorporación → Post-Lección 1 → Lección 4 Puerta dura).</li>
+<li>Después de una devolución de llamada de compra exitosa de <code>CommandPurchaseSubscription.cs</code>, presente inmediatamente el modo de inicio de sesión/creación de cuenta <em>antes</em> confirmar el pedido IAP, asegurando que la compra esté vinculada a una identidad persistente.</li>
+<li><strong>Auditoría de visualización de precios de Paywall (error VND):</strong> El precio del plan de por vida es incorrecto para el dong vietnamita. Audite el formato de moneda local específico en <code>CommandGetPremiumScreenInformation.cs</code> y asegúrese de que los precios se obtengan de la tienda IAP&#x27;s precio localizado, no formateado manualmente.</li>
+</ul>
+<h3 id="32-the-referral-unlock-system"><a class="anchor" href="#32-the-referral-unlock-system">#</a> 3.2 El sistema de desbloqueo de referencias</h3>
+<p><strong>Problema:</strong> El crecimiento orgánico es &lt;5%. Cuando un usuario cierra el paywall, genera un valor de $0.</p>
+<p><strong>Realidad de la auditoría de código:</strong> La funcionalidad de compartir ya existe (<code>CommandSocialInvitationShare.cs</code>, <code>CommandSocialStreakShare.cs</code>) usando Firebase Dynamic Links.</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li><strong>Punto gatillo:</strong> Active el modo Desbloqueo de referencia específicamente cuando el usuario toca &quot;X&quot; en Soft Paywall #2 (posterior a la lección 1). NO lo active en Paywall #1 o Hard Paywall.</li>
+<li><strong>Copia modal:</strong> <em>&quot;¿Aún no estás listo? ¡Recomienda a un amigo y desbloquea el siguiente nivel gratis!&quot;</em></li>
+<li><strong>Mecánico:</strong> Utilice el existente <code>CommandSocialInvitationShare</code> para generar un enlace dinámico Firebase. Tras la instalación exitosa del referido y la finalización de la primera lección, otorgue al referido y al referido +1 nivel desbloqueado.</li>
+<li><strong>Retroceder:</strong> Si el usuario descarta el modo de referencia sin compartirlo, active el paywall de venta flash. Si descartan eso también, aún así desbloquea la Lección 2 para mantenerlos en el embudo. El objetivo es la retención, no el control.</li>
+</ul>
+<h3 id="33-full-revenuecat-migration-replacing-unity-iap"><a class="anchor" href="#33-full-revenuecat-migration-replacing-unity-iap">#</a> 3.3 Migración completa de RevenueCat (reemplazando Unity IAP)</h3>
+<p><strong>Problema:</strong> La aplicación tiene docenas de SKU codificados (por ejemplo, <code>premium_ds70_lifetime</code>) evitando las pruebas dinámicas A/B.</p>
+<p><strong>Realidad de la auditoría de código:</strong> Actualmente, la aplicación depende en gran medida del IAP nativo Unity para su catálogo de productos y compras. RevenueCat está actualmente <em>solo</em> utilizado para iniciar sesión y sincronizar (<code>RevenueCatSync.cs</code>), no para gestionar el paywall ni comprobar derechos.</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li><strong>Implementar RevenueCat <code>GetOfferings()</code>:</strong> Reemplace el Unity <code>ProductsCatalogSO</code> y configuración remota <code>products_catalog</code> con ofertas dinámicas RevenueCat.</li>
+<li><strong>Desaprobar la codificación rígida de Unity IAP:</strong> Elimine todas las cadenas de sufijos codificadas y cambie la ejecución de compras de <code>IAPHandler.cs</code> a RevenueCat&#x27;SDK.</li>
+</ul>
+<hr>
+<h2 id="priority-4-opening-new-revenue-streams-p1"><a class="anchor" href="#priority-4-opening-new-revenue-streams-p1">#</a> Prioridad 4: Abrir nuevas fuentes de ingresos (P1)</h2>
+<p><em>Actualmente, la aplicación genera 0 dólares a partir de anuncios, lo que deja una enorme cantidad de dinero sobre la mesa para el 90,5% que se niega a pagar 24,99 dólares.</em></p>
+<h3 id="41-rewarded-video-premium-content-unlock"><a class="anchor" href="#41-rewarded-video-premium-content-unlock">#</a> 4.1 Vídeo recompensado (desbloqueo de contenido premium)</h3>
+<p><strong>Problema:</strong> Los usuarios gratuitos chocan contra una pared y abandonan.</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li>Integre AppLovin MAX o Google AdMob.</li>
+<li>Cuando un usuario gratuito toca una serie de televisión premium bloqueada, muestra el paywall con una llamada a la acción secundaria: <em>&quot;Mire el anuncio para desbloquear esta lección.&quot;</em></li>
+<li>Otorgue acceso temporal al ver correctamente el anuncio de 30 segundos.</li>
+</ul>
+<h3 id="42-the-web2app-funnel"><a class="anchor" href="#42-the-web2app-funnel">#</a> 4.2 El embudo Web2App</h3>
+<p><strong>Problema:</strong> El 100 % del gasto de UA en Meta pierde el 30 % de margen frente a Apple/Google.</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li>Configure la integración Stripe en RevenueCat.</li>
+<li>Cree un flujo de pago web en la página de inicio de Kalagato.</li>
+<li>Implementar Firebase Dynamic Links: los compradores web hacen clic en un enlace, instalan la aplicación y el enlace profundo autentica automáticamente su correo electrónico con RevenueCat para desbloquear premium al instante.</li>
+</ul>
+<hr>
+<h2 id="priority-5-technical-cleanup-localization-p2"><a class="anchor" href="#priority-5-technical-cleanup-localization-p2">#</a> Prioridad 5: Limpieza técnica &amp; Localización (P2)</h2>
+<h3 id="51-spanish-localization-leakage"><a class="anchor" href="#51-spanish-localization-leakage">#</a> 5.1 Fuga de localización en español</h3>
+<p><strong>Problema:</strong> Las cadenas en español aparecen en flujos en inglés, turco y portugués, lo que aleja a los usuarios que no hablan español.</p>
+<p><strong>Realidad de la auditoría de código:</strong> Unity La reserva de localización está explícitamente deshabilitada y la configuración regional del proyecto base es el inglés. Por lo tanto, no hay &quot;Cadena de respaldo española&quot; causando este problema en el cliente.</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li><strong>Servidor de auditoría &amp; Configuración remota:</strong> La filtración proviene de contenidos de tablas localizadas, cargas útiles de backend o contenido de Remote Config. Audite la base de datos de contenido backend (Neo4j/Firestore) y los JSON de Remote Config para eliminar cadenas codificadas en español.</li>
+</ul>
+<h3 id="52-intra-lesson-analytics-tracking"><a class="anchor" href="#52-intra-lesson-analytics-tracking">#</a> 5.2 Seguimiento de análisis dentro de la lección</h3>
+<p><strong>Problema:</strong> Sabemos que el 30% de los usuarios abandonan durante la Lección 1, pero no&#x27;no lo sé <em>dónde</em>.</p>
+<p><strong>Realidad de la auditoría de código:</strong> Actualmente, la aplicación no emite eventos de embudo granulares como <code>lesson_video_start</code>. Emite eventos con nombres diferentes como <code>lesson_play_lesson</code> y <code>question_feedback</code>.</p>
+<p><strong>Requisitos:</strong></p>
+<ul>
+<li><strong>Estandarizar eventos de embudo:</strong> Alinear los paneles de análisis con los eventos reales desencadenados por <code>AnalyticsFirebase.cs</code>o implementar los eventos de seguimiento granular que faltan: <code>lesson_video_start</code>, <code>lesson_pronunciation_start</code>, y <code>hardpaywall_close</code>.</li>
+</ul>
+  </main>
+</body>
+</html>

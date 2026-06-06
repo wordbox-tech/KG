@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordbox: Retención &amp; Manual de estrategias de compromiso</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">Todos los documentos</a></nav>
+    <h1 id="wordbox-retention-engagement-playbook"><a class="anchor" href="#wordbox-retention-engagement-playbook">#</a> Wordbox: Retención &amp; Manual de estrategias de compromiso</h1>
+<blockquote><strong>Fuente:</strong> Investigación sintetizada de las partes 1 y 2 del banco de conocimientos de YouTube &amp; 3 (701 fuentes de vídeo)</blockquote>
+<table><tbody>
+<tr><th>&gt; <strong>Aplicado a:</strong> Wordbox Inglés — D1: 13,6%</th><th>D7: 2,6%</th><th>D30: 0,77%</th><th>DAU/MAU: 5-6,4%</th></tr>
+</tbody></table>
+<hr>
+<h2 id="the-retention-crisis-in-numbers"><a class="anchor" href="#the-retention-crisis-in-numbers">#</a> La crisis de retención en cifras</h2>
+<p>Wordbox&#x27;la retención es <strong>catastróficamente por debajo de los puntos de referencia de la industria</strong>:</p>
+<table><tbody>
+<tr><th>Métrico</th><th>Wordbox</th><th>Punto de referencia educativo</th><th>Brecha</th></tr>
+<tr><td>Retención del día 1</td><td>13,6%</td><td>25-30%</td><td><strong>-50%</strong></td></tr>
+<tr><td>Retención del día 7</td><td>2,6%</td><td>10-15%</td><td><strong>-75%</strong></td></tr>
+<tr><td>Día 30 Retención</td><td>0,77%</td><td>5-8%</td><td><strong>-90%</strong></td></tr>
+<tr><td>Pegajosidad de DAU/MAU</td><td>5-6,4%</td><td>15-20%</td><td><strong>-66%</strong></td></tr>
+<tr><td>Tasa de apertura de notificaciones</td><td>0,15%</td><td>3-5%</td><td><strong>-97%</strong></td></tr>
+</tbody></table>
+<p><strong>Pero la paradoja:</strong> El 71 % de la conversión de prueba a pago demuestra que a los usuarios que llegan al producto les encanta. El problema es lograr que pasen la primera sesión y que sigan regresando.</p>
+<hr>
+<h2 id="1-habit-loops-the-carrot-stick-framework"><a class="anchor" href="#1-habit-loops-the-carrot-stick-framework">#</a> 1. Bucles de hábitos: la zanahoria &amp; Marco de palo</h2>
+<p>Todo sistema de retención debe seguir las <strong>Modelo de hábito de BJ Fogg</strong>:</p>
+<pre><code>TRIGGER → ACTION → VARIABLE REWARD → INVESTMENT</code></pre>
+<h3 id="the-daily-loop-for-wordbox"><a class="anchor" href="#the-daily-loop-for-wordbox">#</a> El bucle diario de Wordbox</h3>
+<pre><code>┌──────────────────────────────────────────────────┐
+│ MORNING (8-9 AM) — &quot;CARROT&quot; NOTIFICATION         │
+│ &quot;Good morning, [Name]! Your daily word is ready.  │
+│  Learn it in just 2 minutes 🎬&quot;                   │
+└──────────────────┬───────────────────────────────┘
+                   │ User opens app
+                   ▼
+┌──────────────────────────────────────────────────┐
+│ ACTION — Complete Daily Word (1 TV clip + quiz)   │
+│ • 2-3 minute micro-session                        │
+│ • Shows word in real TV context                   │
+│ • Pronunciation + comprehension check             │
+└──────────────────┬───────────────────────────────┘
+                   │ Completion
+                   ▼
+┌──────────────────────────────────────────────────┐
+│ VARIABLE REWARD                                   │
+│ • +10 XP added to vocabulary score                │
+│ • Streak counter increments (🔥 Day 14!)          │
+│ • Random bonus: &quot;You unlocked a new movie clip!&quot;  │
+│ • Word tree grows a new branch                    │
+└──────────────────┬───────────────────────────────┘
+                   │ If NOT completed by evening
+                   ▼
+┌──────────────────────────────────────────────────┐
+│ EVENING (7-8 PM) — &quot;STICK&quot; NOTIFICATION           │
+│ &quot;Your 14-day streak is about to break! 🔥          │
+│  Don&#x27;t lose it — just 2 minutes to save it.&quot;      │
+└──────────────────────────────────────────────────┘</code></pre>
+<h3 id="benchmark"><a class="anchor" href="#benchmark">#</a> Punto de referencia</h3>
+<ul>
+<li><strong>Aplicación de llama:</strong> Zanahoria implementada &amp; notificaciones adhesivas + bucles de hábitos</li>
+<li><strong>Resultado:</strong> La retención del día 30 pasó de <strong>0,8% → 50%</strong></li>
+<li>Para contexto: TikTok&#x27;s D30 es ~40%, Instagram&#x27;es ~35%</li>
+</ul>
+<hr>
+<h2 id="2-streak-system-design"><a class="anchor" href="#2-streak-system-design">#</a> 2. Diseño del sistema de rachas</h2>
+<h3 id="core-mechanics"><a class="anchor" href="#core-mechanics">#</a> Mecánica central</h3>
+<table><tbody>
+<tr><th>Elemento</th><th>Diseño</th><th>Objetivo</th></tr>
+<tr><td><strong>Contador de rachas</strong></td><td>Se muestra de forma destacada en la pantalla de inicio + widget</td><td>Aversión a las pérdidas (&quot;Puedo&#x27;No romperé mi racha de 14 días.&quot;)</td></tr>
+<tr><td><strong>Congelación de racha</strong></td><td>1 gratis por semana, gana más con XP</td><td>Previene pérdidas catastróficas (el usuario pierde 1 día → abandona para siempre)</td></tr>
+<tr><td><strong>Hitos de la racha</strong></td><td>7 / 14 / 30 / 60 / 100 / 365 días</td><td>Las insignias de logros se desbloquean en los hitos</td></tr>
+<tr><td><strong>Recuperación de rachas</strong></td><td>&quot;Mira un anuncio para restaurar tu racha&quot;</td><td>Monetiza el stick + retiene al usuario</td></tr>
+</tbody></table>
+<h3 id="the-missing-out-effect-flame-model"><a class="anchor" href="#the-missing-out-effect-flame-model">#</a> El &quot;Perdiendo algo&quot; Efecto (modelo de llama)</h3>
+<ul>
+<li>En parejas/funciones sociales, los usuarios pueden&#x27;No ver los resultados hasta que envíen su propia respuesta.</li>
+<li><strong>Wordbox equivalente:</strong> A diario &quot;Desafío de palabras&quot; - los usuarios pueden&#x27;No verán la respuesta/explicación hasta que intenten realizar el cuestionario. Crea una reapertura impulsada por la curiosidad.</li>
+</ul>
+<hr>
+<h2 id="3-gamification-system"><a class="anchor" href="#3-gamification-system">#</a> 3. Sistema de gamificación</h2>
+<h3 id="xp-levels"><a class="anchor" href="#xp-levels">#</a> experiencia &amp; Niveles</h3>
+<pre><code>┌────────────────────────────────┐
+│ VOCABULARY LEVEL: Intermediate │
+│ ████████████░░░░ 680/1000 XP   │
+│ Next: Advanced                 │
+└────────────────────────────────┘</code></pre>
+<table><tbody>
+<tr><th>Acción</th><th>XP obtenida</th></tr>
+<tr><td>Palabra diaria completa</td><td>+10 EXP</td></tr>
+<tr><td>Terminar una lección completa</td><td>+50 EXP</td></tr>
+<tr><td>Puntuación perfecta en el cuestionario</td><td>Bonificación de +25 XP</td></tr>
+<tr><td>Batalla de jefe completa</td><td>+100 EXP</td></tr>
+<tr><td>racha de 7 días</td><td>Bonificación de +75 XP</td></tr>
+<tr><td>Recomendar a un amigo</td><td>+200 EXP</td></tr>
+</tbody></table>
+<h3 id="the-growing-word-tree-jungle-model"><a class="anchor" href="#the-growing-word-tree-jungle-model">#</a> El árbol de palabras en crecimiento (modelo de la jungla)</h3>
+<ul>
+<li>Jungle agregó un <strong>árbol digital que crece a medida que los usuarios responden tarjetas didácticas</strong></li>
+<li><strong>Resultado:</strong> La participación central aumentó en <strong>70%</strong></li>
+<li><strong>Wordbox equivalente:</strong> A <strong>vocabulario jardín/árbol</strong> en la pantalla de inicio que crece visualmente a medida que los usuarios aprenden palabras</li>
+<li>Cada palabra dominada = una nueva hoja/flor</li>
+<li>Diferentes géneros = diferentes tipos de árboles (árbol de comedia, árbol de drama, etc.)</li>
+</ul>
+<h3 id="badges-achievements-stronger-model"><a class="anchor" href="#badges-achievements-stronger-model">#</a> Insignias &amp; Logros (modelo más fuerte)</h3>
+<p>En lugar de solo números brutos, brinde a los usuarios <strong>contexto significativo</strong>:</p>
+<table><tbody>
+<tr><th>Insignia</th><th>Requisito</th><th>Visual</th></tr>
+<tr><td>🌱 Plántula</td><td>Aprende 10 palabras</td><td>Icono de brote pequeño</td></tr>
+<tr><td>📖 Ratón de biblioteca</td><td>Completa 5 lecciones</td><td>pila de libros</td></tr>
+<tr><td>🔥 En llamas</td><td>racha de 7 días</td><td>Insignia de fuego</td></tr>
+<tr><td>🎬 Cinéfilo</td><td>Mira 50 clips de televisión</td><td>claqueta</td></tr>
+<tr><td>🏆 Héroe de vocabulario</td><td>Aprende 500 palabras</td><td>trofeo de oro</td></tr>
+<tr><td>🌍 Trotamundos</td><td>Dominar el vocabulario de viajes.</td><td>Icono de globo</td></tr>
+<tr><td>👑 Asesino de jefes</td><td>Supera 10 batallas contra jefes.</td><td>Corona</td></tr>
+</tbody></table>
+<h3 id="leaderboards"><a class="anchor" href="#leaderboards">#</a> Tablas de clasificación</h3>
+<ul>
+<li><strong>Tablas de clasificación relativas:</strong> Colocar al usuario en una cohorte de 30 estudiantes de niveles similares (no global)</li>
+<li><strong>Ligas semanales:</strong> Reiniciar semanalmente para mantener fresca la competencia (modelo Duolingo)</li>
+<li><strong>Siembra:</strong> Utilice pedidos anticipados de la App Store o lance campañas para garantizar que las tablas de clasificación estén completas desde el día 1 (Runify aseguró 3000 descargas del día 1 de esta manera)</li>
+</ul>
+<hr>
+<h2 id="4-widget-strategy"><a class="anchor" href="#4-widget-strategy">#</a> 4. Estrategia de widgets</h2>
+<h3 id="why-widgets-matter"><a class="anchor" href="#why-widgets-matter">#</a> Por qué son importantes los widgets</h3>
+<ul>
+<li>Los widgets ocupan <strong>bienes inmuebles masivos y muy visibles</strong> en el usuario&#x27;teléfono</li>
+<li>Actúan como <strong>recordatorios visuales persistentes</strong> sin depender de notificaciones push</li>
+<li>Los usuarios que agregan widgets tienen <strong>2-3 veces mayor DAU</strong></li>
+</ul>
+<h3 id="wordbox-widget-designs"><a class="anchor" href="#wordbox-widget-designs">#</a> Wordbox Diseños de widgets</h3>
+<h4 id="home-screen-widget-medium"><a class="anchor" href="#home-screen-widget-medium">#</a> Widget de pantalla de inicio (mediano)</h4>
+<pre><code>┌────────────────────────────────┐
+│ 🔥 12-Day Streak              │
+│                                │
+│ Today&#x27;s Word: &quot;Serendipity&quot;    │
+│ ▸ Tap to learn in context      │
+│                                │
+│ ████████░░ 68% weekly goal     │
+└────────────────────────────────┘</code></pre>
+<h4 id="lock-screen-widget-small"><a class="anchor" href="#lock-screen-widget-small">#</a> Widget de pantalla de bloqueo (pequeño)</h4>
+<pre><code>┌──────────────────┐
+│ 🔥 12 | 📖 347   │
+│ streak  words    │
+└──────────────────┘</code></pre>
+<h4 id="lock-screen-widget-daily-word"><a class="anchor" href="#lock-screen-widget-daily-word">#</a> Widget de pantalla de bloqueo (Daily Word)</h4>
+<pre><code>┌──────────────────────┐
+│ &quot;Serendipity&quot; 🎬     │
+│ finding pleasant     │
+│ things by chance     │
+└──────────────────────┘</code></pre>
+<h3 id="implementation-priority"><a class="anchor" href="#implementation-priority">#</a> Prioridad de implementación</h3>
+<ol>
+<li><strong>iOS Widget de pantalla de bloqueo</strong> (mayor visibilidad, menor fricción)</li>
+<li><strong>iOS Widget de pantalla de inicio</strong> (medio, muestra racha + palabra diaria)</li>
+<li><strong>Android Widget de pantalla de inicio</strong> (coincide con la paridad iOS)</li>
+<li><strong>Apple Complicación del reloj</strong> (futuro: muestra el recuento de rachas)</li>
+</ol>
+<hr>
+<h2 id="5-push-notification-strategy"><a class="anchor" href="#5-push-notification-strategy">#</a> 5. Estrategia de notificaciones push</h2>
+<h3 id="current-problem"><a class="anchor" href="#current-problem">#</a> Problema actual</h3>
+<ul>
+<li>17,3 millones de notificaciones enviadas → 25.816 aperturas → <strong>Tasa de apertura del 0,15%</strong></li>
+<li>62% de los usuarios <strong>denegar</strong> permisos de notificación</li>
+<li>Es probable que las notificaciones sean genéricas, no dirigidas y demasiado frecuentes.</li>
+</ul>
+<h3 id="fix-quality-over-quantity"><a class="anchor" href="#fix-quality-over-quantity">#</a> Solución: calidad sobre cantidad</h3>
+<h4 id="permission-request-timing"><a class="anchor" href="#permission-request-timing">#</a> Momento de la solicitud de permiso</h4>
+<ul>
+<li><strong>Nunca</strong> solicitar permiso de notificación en el primer lanzamiento</li>
+<li>Preguntar <strong>después</strong> el usuario completa la Lección 1 y ve su puntuación</li>
+<li>Encuadrelo como valor: &quot;¿Quieres una palabra diaria de 2 minutos? Nosotros&#x27;Te lo recordaremos a la hora que prefieras.&quot;</li>
+<li>permitir al usuario <strong>elige su hora de recordatorio</strong> → aumenta drásticamente la aceptación</li>
+</ul>
+<h4 id="notification-schedule"><a class="anchor" href="#notification-schedule">#</a> Calendario de notificaciones</h4>
+<table><tbody>
+<tr><th>Tipo</th><th>Tiempo</th><th>Contenido</th><th>Frecuencia</th></tr>
+<tr><td>🥕 Zanahoria de la mañana</td><td>Usuario&#x27;el tiempo elegido</td><td>&quot;¡Tu palabra diaria está lista! Aprendelo en 2 min 🎬&quot;</td><td>A diario</td></tr>
+<tr><td>🪵 Palo de noche</td><td>+10 horas después de zanahoria</td><td>&quot;¡Tu racha de 14 días se rompe en 2 horas! Guárdalo ahora 🔥&quot;</td><td>Sólo si se ignora la zanahoria</td></tr>
+<tr><td>🎉 Hito</td><td>Después del logro</td><td>&quot;¡Acabas de aprender tu palabra número 100! 🏆&quot;</td><td>En gatillo</td></tr>
+<tr><td>📊 Resumen semanal</td><td>domingo por la noche</td><td>&quot;Esta semana: 7 palabras aprendidas, 5 clips vistos. ¡Sigue adelante!&quot;</td><td>Semanalmente</td></tr>
+<tr><td>🔇 Pausa de silencio</td><td>Después de 3 días inactivo</td><td>&quot;Te extrañamos, [Nombre]. Tu jardín de vocabulario se está marchitando 🌱&quot;</td><td>Una vez</td></tr>
+</tbody></table>
+<h4 id="notification-volume-caps"><a class="anchor" href="#notification-volume-caps">#</a> Límites de volumen de notificaciones</h4>
+<ul>
+<li><strong>Máximo 2 notificaciones por día</strong> (zanahoria + palo)</li>
+<li><strong>Máximo 1 reincorporación por semana</strong> para usuarios inactivos</li>
+<li>Después de 2 semanas de inactividad sin aperturas → dejar de enviar (Duolingo&#x27;s &quot;Estos recordatorios no&#x27;No parece estar funcionando&quot; acercarse)</li>
+</ul>
+<hr>
+<h2 id="6-improving-retention-at-each-stage"><a class="anchor" href="#6-improving-retention-at-each-stage">#</a> 6. Mejorar la retención en cada etapa</h2>
+<h3 id="day-1-time-to-magic-target-25-30"><a class="anchor" href="#day-1-time-to-magic-target-25-30">#</a> Día 1: Hora de hacer magia (objetivo: 25-30%)</h3>
+<p><strong>D1 actual:</strong> 13,6% — <strong>El 86,4% de los usuarios nunca regresa después del día 0</strong></p>
+<p><strong>Causa principal:</strong> El 30% de los usuarios que inician la Lección 1 no&#x27;No lo termino. Combinado con más de 20 segundos de tiempo de carga, los usuarios nunca experimentan valor.</p>
+<table><tbody>
+<tr><th>Acción</th><th>Impacto esperado</th></tr>
+<tr><td>Hack el arranque en frío desde 6s → &lt;2,5s</td><td>+3-5% D1</td></tr>
+<tr><td>Hacer que la incorporación sea aprovechable (sin bloqueo de audio)</td><td>+2-3% D1</td></tr>
+<tr><td>Asegúrese de que la primera lección se pueda completar en &lt;5 minutos</td><td>+3-5% D1</td></tr>
+<tr><td>Calibración de dificultad (primera lección más fácil)</td><td>+2-3% D1</td></tr>
+<tr><td>Después de la lección &quot;vuelve mañana&quot; gancho con inicio de racha</td><td>+2-3% D1</td></tr>
+</tbody></table>
+<p><strong>El 85% de los usuarios deciden si conservar una aplicación en 5 minutos.</strong> Wordbox actualmente pierde 2-3 de esos minutos en la carga.</p>
+<h3 id="day-7-habit-formation-target-10-15"><a class="anchor" href="#day-7-habit-formation-target-10-15">#</a> Día 7: Formación de hábitos (objetivo: 10-15%)</h3>
+<p><strong>Actual D7:</strong> 2,6%</p>
+<table><tbody>
+<tr><th>Acción</th><th>Impacto esperado</th></tr>
+<tr><td>Microsesión diaria de palabra (2 min)</td><td>+3-5% D7</td></tr>
+<tr><td>Lanzamiento del sistema Streak</td><td>+2-4% D7</td></tr>
+<tr><td>Optimización de notificaciones push (zanahoria/palo)</td><td>+1-3% D7</td></tr>
+<tr><td>Lanzamiento de widgets</td><td>+1-2% D7</td></tr>
+</tbody></table>
+<h3 id="day-30-long-term-stickiness-target-5-8"><a class="anchor" href="#day-30-long-term-stickiness-target-5-8">#</a> Día 30: Fijación a largo plazo (objetivo: 5-8%)</h3>
+<p><strong>D30 actual:</strong> 0,77%</p>
+<table><tbody>
+<tr><th>Acción</th><th>Impacto esperado</th></tr>
+<tr><td>Gamificación (XP, niveles, insignias)</td><td>+1-3% D30</td></tr>
+<tr><td>Tablas de clasificación (ligas semanales)</td><td>+1-2% D30</td></tr>
+<tr><td>Pistas de contenido alineado con objetivos (citas, viajes, etc.)</td><td>+1-2% D30</td></tr>
+<tr><td>Lanzamientos de contenido nuevo (series de televisión nuevas mensualmente)</td><td>+0,5-1% D30</td></tr>
+</tbody></table>
+<hr>
+<h2 id="7-the-hard-blocking-model-nuclear-option"><a class="anchor" href="#7-the-hard-blocking-model-nuclear-option">#</a> 7. El &quot;Bloqueo duro&quot; Modelo (opción nuclear)</h2>
+<h3 id="what-it-is"><a class="anchor" href="#what-it-is">#</a> ¿Qué es?</h3>
+<ul>
+<li>Algunas aplicaciones logran <strong>60% de retención del día 30</strong> bloqueando físicamente el uso del teléfono hasta que el usuario complete una tarea</li>
+<li><strong>Pantalla de oración / Bloqueo de oración:</strong> Los usuarios no pueden abrir NINGUNA otra aplicación hasta que completen una oración diaria</li>
+</ul>
+<h3 id="wordbox-equivalent-experimental"><a class="anchor" href="#wordbox-equivalent-experimental">#</a> Wordbox Equivalente (Experimental)</h3>
+<ul>
+<li><strong>&quot;Guardián del tiempo de pantalla&quot; modo:</strong> Los usuarios optan por que Wordbox bloquee las aplicaciones de redes sociales (TikTok, Instagram) hasta que completen su palabra diaria.</li>
+<li>Esto es opcional y está dirigido a usuarios que desean específicamente reemplazar el doom-scrolling con aprendizaje.</li>
+<li><strong>Retención extremadamente alta</strong> pero requiere un diseño de UX cuidadoso para evitar la frustración.</li>
+</ul>
+<hr>
+<h2 id="8-content-freshness-journey-alignment"><a class="anchor" href="#8-content-freshness-journey-alignment">#</a> 8. Frescura del contenido &amp; Alineación del viaje</h2>
+<h3 id="problem-engagement-time-is-declining"><a class="anchor" href="#problem-engagement-time-is-declining">#</a> Problema: el tiempo de participación está disminuyendo</h3>
+<p>El tiempo medio de interacción por usuario activo es tendencia <strong>hacia abajo</strong>:</p>
+<ul>
+<li>Día 0-10: ~400 s (6,7 min)</li>
+<li>Día 100-150: ~380 s (6,3 min)</li>
+<li>Día 200-209: ~340 s (5,7 min)</li>
+</ul>
+<h3 id="fix-goal-aligned-topic-tracks-cake-english-model"><a class="anchor" href="#fix-goal-aligned-topic-tracks-cake-english-model">#</a> Solución: temas alineados con objetivos (modelo Cake English)</h3>
+<p>Actualmente, las lecciones se sienten desconectadas de los objetivos de incorporación. Estructurar el plan de estudios en pistas claras:</p>
+<table><tbody>
+<tr><th>Pista</th><th>Usuario objetivo</th><th>Enfoque de contenido</th></tr>
+<tr><td>🏢 Inglés de negocios</td><td>Solicitantes de empleo, profesionales.</td><td>Oficina, Silicon Valley, Trajes</td></tr>
+<tr><td>✈️ Supervivencia en viajes</td><td>Viajeros</td><td>Programas de viajes, documentales.</td></tr>
+<tr><td>💬 Inglés social</td><td>Estudiantes sociales</td><td>Amigos, comedias de situación, programas de citas.</td></tr>
+<tr><td>📚 Inglés Académico</td><td>Estudiantes, examinados</td><td>Documentales, dramas</td></tr>
+<tr><td>🎬 Cultura pop</td><td>Buscadores de entretenimiento</td><td>Últimas series de tendencias</td></tr>
+</tbody></table>
+<h3 id="fix-longer-video-clips"><a class="anchor" href="#fix-longer-video-clips">#</a> Solución: videoclips más largos</h3>
+<ul>
+<li>Actual: clips de 3 segundos (demasiado cortos para el contexto)</li>
+<li>Objetivo: <strong>Vídeos de 10 a 15 segundos</strong> con oración completa + buffer narrativo</li>
+<li>Permite un aprendizaje contextual inmersivo frente al parpadeo de palabras aisladas</li>
+</ul>
+  </main>
+</body>
+</html>

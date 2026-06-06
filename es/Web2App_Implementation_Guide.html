@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía de implementación de Web2App: Stripe &amp; RevenueCat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">Todos los documentos</a></nav>
+    <h1 id="web2app-implementation-guide-stripe-revenuecat"><a class="anchor" href="#web2app-implementation-guide-stripe-revenuecat">#</a> Guía de implementación de Web2App: Stripe &amp; RevenueCat</h1>
+<p><strong>Objetivo:</strong> Habilitar Kalagato&#x27;El equipo de marketing de Google publicará anuncios de rendimiento en una página de destino web donde los usuarios compran la suscripción mensual o de por vida Wordbox ($24,99) a través de Stripe, evitando el impuesto del 30 % en App Store/Play Store. Al descargar la aplicación, el usuario debe desbloquear sin problemas su acceso premium.</p>
+<h2 id="the-architecture-flow"><a class="anchor" href="#the-architecture-flow">#</a> El flujo de la arquitectura</h2>
+<ol>
+<li><strong>Adquisición:</strong> El usuario hace clic en un anuncio Meta/Google y llega a <code>get.wordbox.ai</code>.</li>
+<li><strong>Compra:</strong> El usuario compra la suscripción a través de una sesión de pago Stripe.</li>
+<li><strong>Cumplimiento (backend):</strong> Su backend web (o Stripe Webhook) crea un perfil de suscriptor RevenueCat utilizando el usuario&#x27;s dirección de correo electrónico y otorga el derecho Stripe.</li>
+<li><strong>Manos libres:</strong> El usuario es redirigido a una página de éxito con un enlace profundo (o se le envía un correo electrónico con un enlace mágico).</li>
+<li><strong>Activación:</strong> El usuario abre la aplicación Wordbox, la aplicación lee el enlace profundo, inicia sesión con su correo electrónico/ID y RevenueCat desbloquea premium.</li>
+</ol>
+<hr>
+<h2 id="1-web-backend-stripe-webhook-revenuecat"><a class="anchor" href="#1-web-backend-stripe-webhook-revenuecat">#</a> 1. Backend web (Stripe Webhook -&gt; RevenueCat)</h2>
+<p>Cuando una compra de Stripe se realiza correctamente, su servidor web debe informar a RevenueCat al respecto. Debe utilizar la API REST RevenueCat v1.</p>
+<p><strong>Punto final API:</strong> <code>POST https://api.revenuecat.com/v1/receipts</code></p>
+<p><strong>Encabezados requeridos:</strong></p>
+<ul>
+<li><code>Authorization: Bearer &lt;STRIPE_PUBLIC_API_KEY&gt;</code> (Desde su panel de control RevenueCat -&gt; Aplicaciones -&gt; Aplicación Stripe)</li>
+<li><code>Content-Type: application/json</code></li>
+</ul>
+<p><strong>Solicitar carga útil:</strong></p>
+<pre><code>{
+  &quot;app_user_id&quot;: &quot;user_email@example.com&quot;, 
+  &quot;fetch_token&quot;: &quot;&lt;STRIPE_CHECKOUT_SESSION_ID&gt;&quot;,
+  &quot;attributes&quot;: {
+    &quot;$email&quot;: {&quot;value&quot;: &quot;user_email@example.com&quot;}
+  }
+}</code></pre>
+<p><em>Nota: Usando el usuario&#x27;s correo electrónico como el <code>app_user_id</code> es la forma más sencilla de unirlos en la web y en dispositivos móviles si no&#x27;Aún no tengo una cuenta.</em></p>
+<hr>
+<h2 id="2-the-handoff-deep-linking"><a class="anchor" href="#2-the-handoff-deep-linking">#</a> 2. El traspaso (enlaces profundos)</h2>
+<p>Después de que el pago de Stripe sea exitoso, redirige al usuario a una página de éxito: <code>get.wordbox.ai/success?email=user_email@example.com</code></p>
+<p>En esta página, presente dos botones grandes: <strong>Descargar en la tienda de aplicaciones</strong> y <strong>Consíguelo en Google Reproducir</strong>.</p>
+<p>Estos botones deben utilizar un enlace dinámico Firebase (o enlace universal/enlace de aplicación estándar) que contenga el usuario&#x27;s identificador como parámetro de consulta.</p>
+<ul>
+<li><strong>Enlace de ejemplo:</strong> <code>https://wordbox.page.link/redeem?userId=user_email@example.com</code></li>
+</ul>
+<hr>
+<h2 id="3-unity-client-app-activation"><a class="anchor" href="#3-unity-client-app-activation">#</a> 3. Cliente Unity (activación de aplicación)</h2>
+<p>Cuando el usuario instala y abre la aplicación, el cliente Unity debe interceptar el enlace profundo, extraer el <code>userId</code>e inicie sesión en RevenueCat <em>antes</em> el usuario llega al paywall duro.</p>
+<h3 id="a-intercepting-the-deep-link"><a class="anchor" href="#a-intercepting-the-deep-link">#</a> A. Interceptar el enlace profundo</h3>
+<pre><code>// Example using Firebase Dynamic Links in Unity
+void Start() {
+    Firebase.DynamicLinks.DynamicLinks.DynamicLinkReceived += OnDynamicLink;
+}
+
+void OnDynamicLink(object sender, Firebase.DynamicLinks.ReceivedDynamicLinkEventArgs args) {
+    string url = args.ReceivedDynamicLink.Url.ToString();
+    
+    // Parse the URL to find the userId
+    if (url.Contains(&quot;userId=&quot;)) {
+        string webUserId = ExtractUserIdFromUrl(url);
+        SyncWebPurchase(webUserId);
+    }
+}</code></pre>
+<h3 id="b-syncing-with-revenuecat"><a class="anchor" href="#b-syncing-with-revenuecat">#</a> B. Sincronización con RevenueCat</h3>
+<p>Una vez que tenga la identificación, inicie sesión en RevenueCat. RevenueCat verá que esta ID coincide con la que creó el webhook Stripe y devolverá el derecho activo.</p>
+<pre><code>private void SyncWebPurchase(string webUserId)
+{
+    Purchases.Inst.LogIn(webUserId, (logInInfo, error) =&gt;
+    {
+        if (error != null)
+        {
+            Debug.LogError(&quot;Web2App Login Failed: &quot; + error.Message);
+            return;
+        }
+
+        // Check if the Stripe purchase granted the entitlement
+        if (logInInfo.PurchaserInfo.Entitlements.Active.ContainsKey(&quot;premium_access&quot;))
+        {
+            Debug.Log(&quot;Web2App Purchase Found! Premium Unlocked.&quot;);
+            // Bypass the paywall and go straight to the main app feed
+            LoadMainAppFeed();
+        }
+    });
+}</code></pre>
+<h2 id="4-edge-cases-fallbacks"><a class="anchor" href="#4-edge-cases-fallbacks">#</a> 4. Casos extremos &amp; Reservas</h2>
+<ol>
+<li><strong>El usuario instala pero el enlace profundo no persiste:</strong> (Esto sucede ~15% de las veces). Debes tener un &quot;Restaurar compra web&quot; en el paywall de tu móvil. Este botón simplemente solicita al usuario que ingrese su dirección de correo electrónico y usted ejecuta exactamente lo mismo. <code>Purchases.Inst.LogIn(email)</code> funcionar como arriba.</li>
+<li><strong>Apple Revisión:</strong> Apple no le permite <em>anunciar</em> la opción de compra web dentro de la aplicación iOS. no mencionar &quot;Compra en nuestra web&quot; en cualquier lugar de la interfaz de usuario de la aplicación. El embudo web debe ser enteramente externo (Meta Ads -&gt; Sitio web -&gt; Aplicación).</li>
+</ol>
+  </main>
+</body>
+</html>

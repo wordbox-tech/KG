@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web2App Implementation Guide: Stripe &amp; RevenueCat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">All docs</a></nav>
+    <h1 id="web2app-implementation-guide-stripe-revenuecat"><a class="anchor" href="#web2app-implementation-guide-stripe-revenuecat">#</a> Web2App Implementation Guide: Stripe &amp; RevenueCat</h1>
+<p><strong>Objective:</strong> Enable Kalagato&#x27;s marketing team to run performance ads to a web landing page where users purchase the Wordbox Lifetime ($24.99) or Monthly subscription via Stripe, bypassing the 30% App Store/Play Store tax. Upon downloading the app, the user must seamlessly have their premium access unlocked.</p>
+<h2 id="the-architecture-flow"><a class="anchor" href="#the-architecture-flow">#</a> The Architecture Flow</h2>
+<ol>
+<li><strong>Acquisition:</strong> User clicks a Meta/Google ad and lands on <code>get.wordbox.ai</code>.</li>
+<li><strong>Purchase:</strong> User purchases the subscription via a Stripe Checkout session.</li>
+<li><strong>Fulfillment (Backend):</strong> Your web backend (or Stripe Webhook) creates a RevenueCat subscriber profile using the user&#x27;s email address and grants the Stripe entitlement.</li>
+<li><strong>Handoff:</strong> The user is redirected to a success page with a deep link (or sent an email with a magic link).</li>
+<li><strong>Activation:</strong> The user opens the Wordbox app, the app reads the deep link, logs the user in with their email/ID, and RevenueCat unlocks premium.</li>
+</ol>
+<hr>
+<h2 id="1-web-backend-stripe-webhook-revenuecat"><a class="anchor" href="#1-web-backend-stripe-webhook-revenuecat">#</a> 1. Web Backend (Stripe Webhook -&gt; RevenueCat)</h2>
+<p>When a Stripe purchase succeeds, your web backend needs to tell RevenueCat about it. You must use the RevenueCat REST API v1.</p>
+<p><strong>API Endpoint:</strong> <code>POST https://api.revenuecat.com/v1/receipts</code></p>
+<p><strong>Required Headers:</strong></p>
+<ul>
+<li><code>Authorization: Bearer &lt;STRIPE_PUBLIC_API_KEY&gt;</code> (From your RevenueCat dashboard -&gt; Apps -&gt; Stripe App)</li>
+<li><code>Content-Type: application/json</code></li>
+</ul>
+<p><strong>Request Payload:</strong></p>
+<pre><code>{
+  &quot;app_user_id&quot;: &quot;user_email@example.com&quot;, 
+  &quot;fetch_token&quot;: &quot;&lt;STRIPE_CHECKOUT_SESSION_ID&gt;&quot;,
+  &quot;attributes&quot;: {
+    &quot;$email&quot;: {&quot;value&quot;: &quot;user_email@example.com&quot;}
+  }
+}</code></pre>
+<p><em>Note: Using the user&#x27;s email as the <code>app_user_id</code> is the simplest way to match them across web and mobile if they don&#x27;t have an account yet.</em></p>
+<hr>
+<h2 id="2-the-handoff-deep-linking"><a class="anchor" href="#2-the-handoff-deep-linking">#</a> 2. The Handoff (Deep Linking)</h2>
+<p>After the Stripe checkout succeeds, redirect the user to a success page: <code>get.wordbox.ai/success?email=user_email@example.com</code></p>
+<p>On this page, present two large buttons: <strong>Download on App Store</strong> and <strong>Get it on Google Play</strong>.</p>
+<p>These buttons must use a Firebase Dynamic Link (or standard Universal Link/App Link) that contains the user&#x27;s identifier as a query parameter.</p>
+<ul>
+<li><strong>Example Link:</strong> <code>https://wordbox.page.link/redeem?userId=user_email@example.com</code></li>
+</ul>
+<hr>
+<h2 id="3-unity-client-app-activation"><a class="anchor" href="#3-unity-client-app-activation">#</a> 3. Unity Client (App Activation)</h2>
+<p>When the user installs and opens the app, the Unity client must intercept the deep link, extract the <code>userId</code>, and log into RevenueCat <em>before</em> the user hits the hard paywall.</p>
+<h3 id="a-intercepting-the-deep-link"><a class="anchor" href="#a-intercepting-the-deep-link">#</a> A. Intercepting the Deep Link</h3>
+<pre><code>// Example using Firebase Dynamic Links in Unity
+void Start() {
+    Firebase.DynamicLinks.DynamicLinks.DynamicLinkReceived += OnDynamicLink;
+}
+
+void OnDynamicLink(object sender, Firebase.DynamicLinks.ReceivedDynamicLinkEventArgs args) {
+    string url = args.ReceivedDynamicLink.Url.ToString();
+    
+    // Parse the URL to find the userId
+    if (url.Contains(&quot;userId=&quot;)) {
+        string webUserId = ExtractUserIdFromUrl(url);
+        SyncWebPurchase(webUserId);
+    }
+}</code></pre>
+<h3 id="b-syncing-with-revenuecat"><a class="anchor" href="#b-syncing-with-revenuecat">#</a> B. Syncing with RevenueCat</h3>
+<p>Once you have the ID, log into RevenueCat. RevenueCat will see this ID matches the one the Stripe webhook created, and it will return the active entitlement.</p>
+<pre><code>private void SyncWebPurchase(string webUserId)
+{
+    Purchases.Inst.LogIn(webUserId, (logInInfo, error) =&gt;
+    {
+        if (error != null)
+        {
+            Debug.LogError(&quot;Web2App Login Failed: &quot; + error.Message);
+            return;
+        }
+
+        // Check if the Stripe purchase granted the entitlement
+        if (logInInfo.PurchaserInfo.Entitlements.Active.ContainsKey(&quot;premium_access&quot;))
+        {
+            Debug.Log(&quot;Web2App Purchase Found! Premium Unlocked.&quot;);
+            // Bypass the paywall and go straight to the main app feed
+            LoadMainAppFeed();
+        }
+    });
+}</code></pre>
+<h2 id="4-edge-cases-fallbacks"><a class="anchor" href="#4-edge-cases-fallbacks">#</a> 4. Edge Cases &amp; Fallbacks</h2>
+<ol>
+<li><strong>User installs but the deep link fails to persist:</strong> (This happens ~15% of the time). You must have a &quot;Restore Web Purchase&quot; button on your mobile paywall. This button simply prompts the user to enter their email address, and you run the exact same <code>Purchases.Inst.LogIn(email)</code> function as above.</li>
+<li><strong>Apple Review:</strong> Apple does not allow you to <em>advertise</em> the web purchase option inside the iOS app. Do not mention &quot;Buy on our website&quot; anywhere in the app UI. The web funnel must be entirely external (Meta Ads -&gt; Website -&gt; App).</li>
+</ol>
+  </main>
+</body>
+</html>

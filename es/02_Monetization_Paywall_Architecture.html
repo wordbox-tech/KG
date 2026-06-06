@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordbox: Monetización &amp; Arquitectura de paywall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">Todos los documentos</a></nav>
+    <h1 id="wordbox-monetization-paywall-architecture"><a class="anchor" href="#wordbox-monetization-paywall-architecture">#</a> Wordbox: Monetización &amp; Arquitectura de paywall</h1>
+<blockquote><strong>Fuente:</strong> Investigación sintetizada de las partes 1 y 2 del banco de conocimientos de YouTube &amp; 3 (701 fuentes de vídeo)</blockquote>
+<table><tbody>
+<tr><th>&gt; <strong>Aplicado a:</strong> Wordbox Inglés — Tasa de cierre actual del paywall: 90,5 %</th><th>Prueba → Pagado: 71%</th><th>77 SKU fragmentados</th></tr>
+</tbody></table>
+<hr>
+<h2 id="executive-summary"><a class="anchor" href="#executive-summary">#</a> Resumen ejecutivo</h2>
+<p>Wordbox tiene un <strong>paradoja</strong>: La conversión de prueba a pago es excelente (71%), lo que demuestra que a los usuarios que experimentan el producto les encanta. Pero la tasa de cierre del paywall del 90,5% significa que el paywall se está activando demasiado pronto y/o de manera demasiado agresiva. La solución no es un nuevo diseño de paywall, sino&#x27;s <strong>Reestructuración de cuándo, cómo y a qué precio aparece el paywall.</strong>.</p>
+<hr>
+<h2 id="1-hard-vs-soft-paywalls"><a class="anchor" href="#1-hard-vs-soft-paywalls">#</a> 1. Muros de pago duros versus blandos</h2>
+<h3 id="what-the-research-says"><a class="anchor" href="#what-the-research-says">#</a> Lo que dice la investigación</h3>
+<table><tbody>
+<tr><th>Aplicación</th><th>Tipo de paywall</th><th>Resultado</th></tr>
+<tr><td>mas fuerte</td><td>Paywall duro (activado por accidente)</td><td>+25% de conversiones durante la noche</td></tr>
+<tr><td>Brotar</td><td>Se cambió a un paywall rígido después del cuestionario de incorporación</td><td>+50% de conversiones</td></tr>
+<tr><td>Conteo de soplos</td><td>Paywall rígido que requiere un compromiso de prueba gratuito</td><td>Tasa de conversión del 20 al 25 % durante la noche</td></tr>
+<tr><td>halo IA</td><td>Paywall de incorporación suave + paywall duro activado por acción</td><td>Tasa de conversión del 16,5%</td></tr>
+<tr><td>Adam Lidel&#x27;cartera</td><td>Nueva incorporación + nuevo paywall</td><td>Los ingresos aumentaron $10 mil → $50 mil/mes</td></tr>
+</tbody></table>
+<h3 id="wordbox-recommendation-tiered-paywall-system"><a class="anchor" href="#wordbox-recommendation-tiered-paywall-system">#</a> Wordbox Recomendación: Sistema de paywall por niveles</h3>
+<pre><code>┌─────────────────────────────────────────────────┐
+│ SOFT PAYWALL #1 (Post-Onboarding)               │
+│ • Dismissable (clear &quot;X&quot; button)                │
+│ • Captures high-intent impulse buyers           │
+│ • Shows trial timeline for trust                │
+│ • &quot;No commitment, cancel anytime&quot; near CTA      │
+└────────────────┬────────────────────────────────┘
+                 │ User taps X
+                 ▼
+┌─────────────────────────────────────────────────┐
+│ GUEST MODE → Lesson 1 (Free)                    │
+│ • Anonymous Firebase sign-in                    │
+│ • No account creation required                  │
+│ • User experiences full value                   │
+└────────────────┬────────────────────────────────┘
+                 │ Lesson 1 Complete
+                 ▼
+┌─────────────────────────────────────────────────┐
+│ SOFT PAYWALL #2 (Post-Value)                    │
+│ • Dismissable (clear &quot;X&quot; button)                │
+│ • User has now experienced the &quot;aha!&quot; moment    │
+│ • Higher conversion expected (proven value)     │
+└────────────────┬────────────────────────────────┘
+                 │ User taps X
+                 ▼
+┌─────────────────────────────────────────────────┐
+│ REFERRAL UNLOCK MODAL                           │
+│ &quot;Refer a friend, unlock the next level free!&quot;   │
+│ • Goal: viral loop + retention                  │
+└────────────────┬────────────────────────────────┘
+                 │ User taps X (Dismisses)
+                 ▼
+┌─────────────────────────────────────────────────┐
+│ FLASH SALE PAYWALL (Discount Offer)             │
+│ • Triggered if user refuses to refer a friend   │
+│ • Massive discount (50% off for 15 minutes)     │
+└────────────────┬────────────────────────────────┘
+                 │ User taps X
+                 ▼
+                 │ Lessons 2-3 + Boss Battle Free
+                 ▼
+┌─────────────────────────────────────────────────┐
+│ HARD PAYWALL (Lesson 4 Gate)                    │
+│ • NON-DISMISSABLE                               │
+│ • User must convert or leave                    │
+│ • Maximum sunk cost investment by this point    │
+└─────────────────────────────────────────────────┘</code></pre>
+<hr>
+<h2 id="2-paywall-design-principles"><a class="anchor" href="#2-paywall-design-principles">#</a> 2. Principios de diseño del paywall</h2>
+<h3 id="keep-it-visually-simple"><a class="anchor" href="#keep-it-visually-simple">#</a> Mantenlo visualmente simple</h3>
+<ul>
+<li>Muros de pago con texto denso y tablas de comparación. <strong>bajo rendimiento</strong></li>
+<li>Un diseño limpio con un simple &quot;Continuar&quot; El botón supera a los botones descriptivos por <strong>hasta 111%</strong></li>
+<li>Don&#x27;No sobrecargue con listas de funciones: muestre la aplicación en acción (vídeos cortos en bucle o capturas de pantalla)</li>
+</ul>
+<h3 id="the-no-commitment-hack"><a class="anchor" href="#the-no-commitment-hack">#</a> El &quot;Sin compromiso&quot; Hack</h3>
+<p>Simplemente agregando <strong>&quot;Sin compromiso, cancela en cualquier momento&quot;</strong> cerca del botón CTA hay un truco psicológico comprobado que aumenta constantemente las tasas de conversión. Cada pantalla de pago debe incluir este texto.</p>
+<h3 id="native-ui-matching"><a class="anchor" href="#native-ui-matching">#</a> Coincidencia de interfaz de usuario nativa</h3>
+<ul>
+<li>Muros de pago que imitan a Apple&#x27;s lenguaje de diseño nativo SwiftUI <strong>superar</strong> diseños personalizados muy estilizados</li>
+<li>Toma prestada la confianza inherente del ecosistema iOS</li>
+<li>Wordbox nota: dado que Wordbox está basado en Unity, diseñe muros de pago que coincidan con la plataforma&#x27;s mirada nativa lo más cerca posible</li>
+</ul>
+<hr>
+<h2 id="3-trial-strategy"><a class="anchor" href="#3-trial-strategy">#</a> 3. Estrategia de prueba</h2>
+<h3 id="trial-timeline-transparency-the-blinkist-model"><a class="anchor" href="#trial-timeline-transparency-the-blinkist-model">#</a> Transparencia del cronograma del juicio (&quot;El modelo Blinkist&quot;)</h3>
+<p>Muestra una línea de tiempo visual en el paywall para combatir. &quot;ansiedad ante el juicio&quot;:</p>
+<pre><code>Day 1          Day 5              Day 7
+  │              │                  │
+  ▼              ▼                  ▼
+🔓 Unlock    📧 We remind you    💳 Billing starts
+all features    to cancel if       ($24.99/year)
+               you want to</code></pre>
+<p><strong>Punto de referencia:</strong> Clear30 agregó recordatorios de prueba y vio <strong>+46 % de conversiones de prueba</strong> y <strong>+48% de ingresos</strong>.</p>
+<h3 id="trial-length-7-days-3-days"><a class="anchor" href="#trial-length-7-days-3-days">#</a> Duración de la prueba: 7 días &gt; 3 dias</h3>
+<ul>
+<li>Pingo A/B probó pruebas de 3 días frente a 7 días</li>
+<li>La prueba de 3 días tuvo <strong>Tasa de cancelación entre un 5% y un 7% más alta</strong> (demasiado comprimido, los usuarios se sintieron apurados)</li>
+<li>A nivel internacional, prueba de 7 días convertida <strong>2% más</strong></li>
+<li><strong>Recomendación Wordbox:</strong> Prueba gratuita predeterminada de 7 días</li>
+</ul>
+<hr>
+<h2 id="4-pricing-strategy"><a class="anchor" href="#4-pricing-strategy">#</a> 4. Estrategia de precios</h2>
+<h3 id="price-anchoring"><a class="anchor" href="#price-anchoring">#</a> Anclaje de precios</h3>
+<p><strong>Ancla contra las alternativas del mundo real:</strong></p>
+<ul>
+<li>Clases de tutoría de inglés: <strong>$30-80/hora</strong></li>
+<li>Matrícula en escuelas de idiomas: <strong>$500-2000/año</strong></li>
+<li>Wordbox: <strong>$24.99/año</strong> = <strong>$2.08/mes</strong> = <strong>menos que un cafe</strong></li>
+</ul>
+<p>Muestre esta comparación en el paywall. Clear30 ancló su suscripción de $30 al año frente a los $55 a la semana que sus usuarios gastaban en marihuana, lo que hizo que la aplicación pareciera una ganancia financiera.</p>
+<h3 id="pricing-tiers-price-anchoring-structure"><a class="anchor" href="#pricing-tiers-price-anchoring-structure">#</a> Niveles de precios (estructura de fijación de precios)</h3>
+<table><tbody>
+<tr><th>Nivel</th><th>Precio</th><th>Objetivo</th><th>Ensayo</th></tr>
+<tr><td>Semanalmente</td><td>$4.99/semana</td><td>Ancla de precio (hace que el año anual parezca barato)</td><td>prueba de 3 días</td></tr>
+<tr><td>Mensual</td><td>$9.99/mes</td><td>Opción secundaria</td><td>Sin prueba (se acerca a la anual)</td></tr>
+<tr><td><strong>Anual</strong></td><td><strong>$24.99/año</strong></td><td><strong>Selección predeterminada</strong> (LTV más alto)</td><td><strong>prueba de 7 días</strong></td></tr>
+<tr><td>Vida</td><td>$59.99 por única vez</td><td>Flujo de caja + usuarios avanzados</td><td>Sin juicio</td></tr>
+</tbody></table>
+<h3 id="key-pricing-tactics"><a class="anchor" href="#key-pricing-tactics">#</a> Tácticas clave de fijación de precios</h3>
+<ul>
+<li><strong>Predeterminado a anual:</strong> Haga que el plan anual sea la opción preseleccionada (Sunflower aumentó enormemente sus ingresos de esta manera)</li>
+<li><strong>Ocultar mensualmente detrás &quot;Ver todos los planes&quot;:</strong> Pingo se esconde mensualmente detrás de un botón secundario sin prueba gratuita</li>
+<li><strong>Mostrar precio como desglose mensual:</strong> Mostrar &quot;$2.08/mes&quot; en lugar de &quot;$24.99/año&quot; — se siente más auténtico que el precio .99</li>
+<li><strong>Gran descuento en anual:</strong> Oferta 40% de descuento en el plan anual (tachando el precio original)</li>
+<li><strong>Prueba de prueba del plan anual:</strong> Prueba A/B que ofrece una prueba gratuita solo para el plan anual, centrándose en el paquete de mayor valor. También podemos considerar limitar la oferta de prueba solo a mercados seleccionados.</li>
+<li><strong>Prueba de aumento de precio:</strong> Considere aumentar los precios entre un 10% y un 15%, ya que el precio actual sigue siendo relativamente barato en comparación con el valor ofrecido.</li>
+</ul>
+<h3 id="vietnamese-dong-bug-p0"><a class="anchor" href="#vietnamese-dong-bug-p0">#</a> Insecto dong vietnamita (P0)</h3>
+<ul>
+<li>El precio del plan vitalicio actualmente es incorrecto para la moneda VND</li>
+<li>Auditoría <code>CommandGetPremiumScreenInformation.cs</code></li>
+<li>Extraer precios de la tienda IAP&#x27;s precio localizado, no formato manual</li>
+</ul>
+<hr>
+<h2 id="5-transaction-abandonment-system"><a class="anchor" href="#5-transaction-abandonment-system">#</a> 5. Sistema de abandono de transacciones</h2>
+<p>Cuando un usuario golpea &quot;X&quot; para cerrar cualquier paywall, <strong>no dejes que se vayan tranquilos</strong>.</p>
+<h3 id="abandonment-offer-flow"><a class="anchor" href="#abandonment-offer-flow">#</a> Flujo de oferta de abandono</h3>
+<pre><code>User taps X on paywall
+        │
+        ▼
+┌─────────────────────────────────────┐
+│ TRANSACTION ABANDONMENT SCREEN      │
+│                                     │
+│ &quot;Wait! Special offer just for you&quot;  │
+│                                     │
+│ Annual Plan: $24.99 → $12.49/year   │
+│        (50% OFF — today only)       │
+│                                     │
+│ [Get This Deal]                     │
+│                                     │
+│ No thanks, I&#x27;ll pay full price later│
+└─────────────────────────────────────┘</code></pre>
+<h3 id="discount-guidelines"><a class="anchor" href="#discount-guidelines">#</a> Directrices de descuento</h3>
+<ul>
+<li><strong>Conservador:</strong> 25-33% de descuento (evita abaratar la marca)</li>
+<li><strong>Agresivo:</strong> 50-80% de descuento (capta compradores impulsivos, mayor conversión)</li>
+<li><strong>Recomendación Wordbox:</strong> Comienza con un 50 % de descuento en el plan anual al primer abandono</li>
+</ul>
+<h3 id="trial-toggle-rizz-model"><a class="anchor" href="#trial-toggle-rizz-model">#</a> Alternancia de prueba (modelo Rizz)</h3>
+<p>Ofrezca a los usuarios la ilusión de elegir:</p>
+<ul>
+<li><strong>Por defecto:</strong> Prueba gratuita de 7 días a $24,99/año</li>
+<li><strong>Palanca:</strong> &quot;Saltar prueba gratuita&quot; → Compra directa a $19.99/año (20% de descuento por compromiso inmediato)</li>
+</ul>
+<p>Esto hace que los usuarios sientan que han descubierto un truco, lo que aumenta la conversión.</p>
+<hr>
+<h2 id="6-lifetime-deals-ltd-strategy"><a class="anchor" href="#6-lifetime-deals-ltd-strategy">#</a> 6. Ofertas de por vida (estrategia LTD)</h2>
+<h3 id="when-to-use"><a class="anchor" href="#when-to-use">#</a> Cuando usar</h3>
+<ul>
+<li><strong>Fase de lanzamiento:</strong> Generar flujo de caja inmediato</li>
+<li><strong>Adquisición de usuarios pioneros:</strong> Los compradores de LTD son sus probadores beta más comprometidos</li>
+<li><strong>Motor de comentarios:</strong> Los compradores de LTD informan errores y dan comentarios brutales en lugar de agitarse en silencio</li>
+</ul>
+<h3 id="benchmark-results"><a class="anchor" href="#benchmark-results">#</a> Resultados de referencia</h3>
+<table><tbody>
+<tr><th>Aplicación</th><th>Estructura LTD</th><th>Resultado</th></tr>
+<tr><td>Floa (yoga)</td><td>3 niveles: $109 / $199 / $349</td><td><strong>$120.000 en 24 horas</strong></td></tr>
+<tr><td>Guardar sabio</td><td>Opción de por vida ofrecida</td><td>97% de los ingresos de LTD</td></tr>
+<tr><td>Currículum vitae</td><td>$ 99 de por vida (punto óptimo)</td><td>$20,000 en el mes 2</td></tr>
+</tbody></table>
+<h3 id="wordbox-ltd-strategy"><a class="anchor" href="#wordbox-ltd-strategy">#</a> Wordbox Estrategia LTD</h3>
+<ul>
+<li><strong>Precio:</strong> $59,99 de por vida (actual): considere probar $79,99 o $99,99</li>
+<li><strong>Ventana limitada:</strong> Restringir LTD a un período estricto de 5 a 7 días por promoción para forzar decisiones de compra.</li>
+<li><strong>Anclaje escalonado:</strong> Ofrezca 2-3 niveles LTD donde los niveles más bajos anclan a los usuarios hacia los más altos</li>
+<li><strong>Términos:</strong> Debe mostrar los Términos de uso para la membresía vitalicia (actualmente falta: problema de cumplimiento P0)</li>
+</ul>
+<hr>
+<h2 id="7-revenuecat-migration-replacing-unity-iap"><a class="anchor" href="#7-revenuecat-migration-replacing-unity-iap">#</a> 7. Migración RevenueCat (Reemplazando Unity IAP)</h2>
+<h3 id="current-problem"><a class="anchor" href="#current-problem">#</a> Problema actual</h3>
+<ul>
+<li>77 SKU fragmentados (por ejemplo, <code>premium_ds70_lifetime</code>)</li>
+<li>Unity Catálogo de productos codificados IAP</li>
+<li>RevenueCat solo se usa para iniciar sesión/sincronizar, no para gestionar muros de pago</li>
+<li>No se pueden realizar pruebas A/B de precios sin actualizaciones de la aplicación</li>
+</ul>
+<h3 id="migration-requirements"><a class="anchor" href="#migration-requirements">#</a> Requisitos de migración</h3>
+<ol>
+<li><strong>Implementar <code>GetOfferings()</code> API</strong> — Reemplazar Unity <code>ProductsCatalogSO</code> con ofertas dinámicas RevenueCat</li>
+<li><strong>Desaprobar los SKU codificados</strong> — Elimine todas las cadenas de sufijos codificadas de <code>IAPHandler.cs</code></li>
+<li><strong>Paquetes estándar de mapas:</strong> <code>$rc_monthly</code>, <code>$rc_annual</code>, <code>$rc_lifetime</code> → interfaz de usuario</li>
+<li><strong>Habilitar la integración Superwall</strong> — Para pruebas A/B remotas de paywall sin actualizaciones de aplicaciones</li>
+</ol>
+<h3 id="ab-testing-infrastructure-post-migration"><a class="anchor" href="#ab-testing-infrastructure-post-migration">#</a> Infraestructura de pruebas A/B (posterior a la migración)</h3>
+<p>Con RevenueCat + Superwall, puedes probar:</p>
+<ul>
+<li>Colocación de paywall duro versus paywall suave</li>
+<li>Flujos de paywall de una sola página o de varias páginas</li>
+<li>Diferentes precios por geografía</li>
+<li>Duración de las pruebas (3 días frente a 7 días frente a ninguna prueba)</li>
+<li>Muros de pago de video versus muros de pago estáticos</li>
+</ul>
+<p><strong>Punto de referencia:</strong> Migo aumentó la conversión de <strong>0,5% → 8%</strong> con ~10 experimentos de paywall/incorporación.</p>
+<hr>
+<h2 id="8-conversion-rate-benchmarks"><a class="anchor" href="#8-conversion-rate-benchmarks">#</a> 8. Puntos de referencia de la tasa de conversión</h2>
+<h3 id="what-good-looks-like"><a class="anchor" href="#what-good-looks-like">#</a> Qué &quot;Bien&quot; Parece</h3>
+<table><tbody>
+<tr><th>Métrico</th><th>Mínimo</th><th>Bien</th><th>Excepcional</th></tr>
+<tr><td>Instalación hasta pago (EE. UU.)</td><td>4%</td><td>10%</td><td>15%+</td></tr>
+<tr><td>Tasa de inicio de prueba</td><td>10%</td><td>15%</td><td>34% (aplicación de reclamo)</td></tr>
+<tr><td>De prueba a pago</td><td>30%</td><td>50%</td><td>55%+ (aplicación de reclamo)</td></tr>
+<tr><td>Descarga para prueba</td><td>10%</td><td>20%</td><td>43% (Bloqueo de oración)</td></tr>
+</tbody></table>
+<h3 id="wordbox-current-state"><a class="anchor" href="#wordbox-current-state">#</a> Wordbox Estado actual</h3>
+<table><tbody>
+<tr><th>Métrico</th><th>Actual</th><th>Objetivo</th></tr>
+<tr><td>Tasa de cierre del paywall</td><td>90,5%</td><td>&lt;70%</td></tr>
+<tr><td>Inicio del paywall hasta la prueba</td><td>8,2% (26.240/322.031)</td><td>15%+</td></tr>
+<tr><td>De prueba a pago</td><td>71% ✅</td><td>Mantener</td></tr>
+<tr><td>Problemas de facturación de prueba</td><td>2.344 eventos</td><td>Cerca de cero</td></tr>
+<tr><td>Tasa de éxito de compra de por vida</td><td>28,1% (de intentos)</td><td>40%+</td></tr>
+</tbody></table>
+<hr>
+<h2 id="9-sign-in-binding-architecture"><a class="anchor" href="#9-sign-in-binding-architecture">#</a> 9. Arquitectura de enlace de inicio de sesión</h2>
+<h3 id="critical-rule-sign-in-only-on-conversion"><a class="anchor" href="#critical-rule-sign-in-only-on-conversion">#</a> Regla crítica: Iniciar sesión SOLO en la conversión</h3>
+<pre><code>User purchases on ANY paywall
+        │
+        ▼
+Payment confirmed (IAPHandler.cs callback)
+        │
+        ▼
+Present Sign-In / Account Creation modal
+(Apple / Google / Email)
+        │
+        ▼
+Link anonymous Firebase account to new identity
+        │
+        ▼
+Bind purchase to persistent account via RevenueCat
+        │
+        ▼
+Premium User → Main Feed</code></pre>
+<ul>
+<li><strong>Nunca</strong> mostrar inicio de sesión antes del pago</li>
+<li><strong>Nunca</strong> requerir la creación de una cuenta para usuarios gratuitos</li>
+<li>Usar existente <code>CommandLoginAccountGuest.cs</code> para inicio de sesión anónimo Firebase</li>
+<li>En la segunda aplicación abierta, mostrar descartable &quot;Guarda tu progreso&quot; modal (disparar solo una vez por sesión)</li>
+</ul>
+<hr>
+<h2 id="10-pricing-display-audit-checklist"><a class="anchor" href="#10-pricing-display-audit-checklist">#</a> 10. Lista de verificación de auditoría de visualización de precios</h2>
+<table><tbody>
+<tr><th>Artículo</th><th>Estado</th><th>Acción</th></tr>
+<tr><td>VND precio de por vida incorrecto</td><td>🔴 Error</td><td>Auditoría <code>CommandGetPremiumScreenInformation.cs</code></td></tr>
+<tr><td>Más de 8 puntos de precio visibles en App Store</td><td>🟡 Confusión</td><td>Consolidar hasta un máximo de 3-4 SKU activos</td></tr>
+<tr><td>&quot;Afiliación&quot; vs &quot;Suscripción&quot; terminología</td><td>🟡 Inconsistente</td><td>Estandarizar para &quot;Suscripción&quot; en todos lados</td></tr>
+<tr><td>t&amp;Enlaces C para membresía vitalicia</td><td>🔴 Desaparecido</td><td>Agregar inmediatamente (riesgo de cumplimiento)</td></tr>
+<tr><td>Formato de moneda por configuración regional</td><td>🟡 Desconocido</td><td>Sacar de la tienda IAP&#x27;Precio localizado, no formato manual.</td></tr>
+</tbody></table>
+  </main>
+</body>
+</html>

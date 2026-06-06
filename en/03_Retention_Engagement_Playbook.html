@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordbox: Retention &amp; Engagement Playbook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">All docs</a></nav>
+    <h1 id="wordbox-retention-engagement-playbook"><a class="anchor" href="#wordbox-retention-engagement-playbook">#</a> Wordbox: Retention &amp; Engagement Playbook</h1>
+<blockquote><strong>Source:</strong> Research synthesized from YouTube Knowledge Bank Parts 1, 2 &amp; 3 (701 video sources)</blockquote>
+<table><tbody>
+<tr><th>&gt; <strong>Applied To:</strong> Wordbox English — D1: 13.6%</th><th>D7: 2.6%</th><th>D30: 0.77%</th><th>DAU/MAU: 5-6.4%</th></tr>
+</tbody></table>
+<hr>
+<h2 id="the-retention-crisis-in-numbers"><a class="anchor" href="#the-retention-crisis-in-numbers">#</a> The Retention Crisis in Numbers</h2>
+<p>Wordbox&#x27;s retention is <strong>catastrophically below industry benchmarks</strong>:</p>
+<table><tbody>
+<tr><th>Metric</th><th>Wordbox</th><th>Education Benchmark</th><th>Gap</th></tr>
+<tr><td>Day 1 Retention</td><td>13.6%</td><td>25-30%</td><td><strong>-50%</strong></td></tr>
+<tr><td>Day 7 Retention</td><td>2.6%</td><td>10-15%</td><td><strong>-75%</strong></td></tr>
+<tr><td>Day 30 Retention</td><td>0.77%</td><td>5-8%</td><td><strong>-90%</strong></td></tr>
+<tr><td>DAU/MAU Stickiness</td><td>5-6.4%</td><td>15-20%</td><td><strong>-66%</strong></td></tr>
+<tr><td>Notification open rate</td><td>0.15%</td><td>3-5%</td><td><strong>-97%</strong></td></tr>
+</tbody></table>
+<p><strong>But the paradox:</strong> 71% trial-to-paid conversion proves users who reach the product love it. The problem is getting them past the first session and keeping them coming back.</p>
+<hr>
+<h2 id="1-habit-loops-the-carrot-stick-framework"><a class="anchor" href="#1-habit-loops-the-carrot-stick-framework">#</a> 1. Habit Loops: The Carrot &amp; Stick Framework</h2>
+<p>Every retention system must follow the <strong>BJ Fogg Habit Model</strong>:</p>
+<pre><code>TRIGGER → ACTION → VARIABLE REWARD → INVESTMENT</code></pre>
+<h3 id="the-daily-loop-for-wordbox"><a class="anchor" href="#the-daily-loop-for-wordbox">#</a> The Daily Loop for Wordbox</h3>
+<pre><code>┌──────────────────────────────────────────────────┐
+│ MORNING (8-9 AM) — &quot;CARROT&quot; NOTIFICATION         │
+│ &quot;Good morning, [Name]! Your daily word is ready.  │
+│  Learn it in just 2 minutes 🎬&quot;                   │
+└──────────────────┬───────────────────────────────┘
+                   │ User opens app
+                   ▼
+┌──────────────────────────────────────────────────┐
+│ ACTION — Complete Daily Word (1 TV clip + quiz)   │
+│ • 2-3 minute micro-session                        │
+│ • Shows word in real TV context                   │
+│ • Pronunciation + comprehension check             │
+└──────────────────┬───────────────────────────────┘
+                   │ Completion
+                   ▼
+┌──────────────────────────────────────────────────┐
+│ VARIABLE REWARD                                   │
+│ • +10 XP added to vocabulary score                │
+│ • Streak counter increments (🔥 Day 14!)          │
+│ • Random bonus: &quot;You unlocked a new movie clip!&quot;  │
+│ • Word tree grows a new branch                    │
+└──────────────────┬───────────────────────────────┘
+                   │ If NOT completed by evening
+                   ▼
+┌──────────────────────────────────────────────────┐
+│ EVENING (7-8 PM) — &quot;STICK&quot; NOTIFICATION           │
+│ &quot;Your 14-day streak is about to break! 🔥          │
+│  Don&#x27;t lose it — just 2 minutes to save it.&quot;      │
+└──────────────────────────────────────────────────┘</code></pre>
+<h3 id="benchmark"><a class="anchor" href="#benchmark">#</a> Benchmark</h3>
+<ul>
+<li><strong>Flame app:</strong> Implemented carrot &amp; stick notifications + habit loops</li>
+<li><strong>Result:</strong> Day 30 retention went from <strong>0.8% → 50%</strong></li>
+<li>For context: TikTok&#x27;s D30 is ~40%, Instagram&#x27;s is ~35%</li>
+</ul>
+<hr>
+<h2 id="2-streak-system-design"><a class="anchor" href="#2-streak-system-design">#</a> 2. Streak System Design</h2>
+<h3 id="core-mechanics"><a class="anchor" href="#core-mechanics">#</a> Core Mechanics</h3>
+<table><tbody>
+<tr><th>Element</th><th>Design</th><th>Purpose</th></tr>
+<tr><td><strong>Streak Counter</strong></td><td>Prominently displayed on home screen + widget</td><td>Loss aversion (&quot;I can&#x27;t break my 14-day streak&quot;)</td></tr>
+<tr><td><strong>Streak Freeze</strong></td><td>1 free per week, earn more with XP</td><td>Prevents catastrophic loss (user misses 1 day → churns forever)</td></tr>
+<tr><td><strong>Streak Milestones</strong></td><td>7 / 14 / 30 / 60 / 100 / 365 days</td><td>Achievement badges unlock at milestones</td></tr>
+<tr><td><strong>Streak Recovery</strong></td><td>&quot;Watch an ad to restore your streak&quot;</td><td>Monetizes the stick + retains user</td></tr>
+</tbody></table>
+<h3 id="the-missing-out-effect-flame-model"><a class="anchor" href="#the-missing-out-effect-flame-model">#</a> The &quot;Missing Out&quot; Effect (Flame Model)</h3>
+<ul>
+<li>In couples/social features, users can&#x27;t see results until they submit their own answer</li>
+<li><strong>Wordbox equivalent:</strong> Daily &quot;Word Challenge&quot; — users can&#x27;t see the answer/explanation until they attempt the quiz. Creates curiosity-driven reopening.</li>
+</ul>
+<hr>
+<h2 id="3-gamification-system"><a class="anchor" href="#3-gamification-system">#</a> 3. Gamification System</h2>
+<h3 id="xp-levels"><a class="anchor" href="#xp-levels">#</a> XP &amp; Levels</h3>
+<pre><code>┌────────────────────────────────┐
+│ VOCABULARY LEVEL: Intermediate │
+│ ████████████░░░░ 680/1000 XP   │
+│ Next: Advanced                 │
+└────────────────────────────────┘</code></pre>
+<table><tbody>
+<tr><th>Action</th><th>XP Earned</th></tr>
+<tr><td>Complete daily word</td><td>+10 XP</td></tr>
+<tr><td>Finish a full lesson</td><td>+50 XP</td></tr>
+<tr><td>Perfect score on quiz</td><td>+25 XP bonus</td></tr>
+<tr><td>Complete boss battle</td><td>+100 XP</td></tr>
+<tr><td>7-day streak</td><td>+75 XP bonus</td></tr>
+<tr><td>Refer a friend</td><td>+200 XP</td></tr>
+</tbody></table>
+<h3 id="the-growing-word-tree-jungle-model"><a class="anchor" href="#the-growing-word-tree-jungle-model">#</a> The Growing Word Tree (Jungle Model)</h3>
+<ul>
+<li>Jungle added a <strong>digital tree that grows as users answer flashcards</strong></li>
+<li><strong>Result:</strong> Core engagement increased by <strong>70%</strong></li>
+<li><strong>Wordbox equivalent:</strong> A <strong>vocabulary garden/tree</strong> on the home screen that visually grows as users learn words</li>
+<li>Each mastered word = a new leaf/flower</li>
+<li>Different genres = different tree types (Comedy tree, Drama tree, etc.)</li>
+</ul>
+<h3 id="badges-achievements-stronger-model"><a class="anchor" href="#badges-achievements-stronger-model">#</a> Badges &amp; Achievements (Stronger Model)</h3>
+<p>Instead of just raw numbers, give users <strong>meaningful context</strong>:</p>
+<table><tbody>
+<tr><th>Badge</th><th>Requirement</th><th>Visual</th></tr>
+<tr><td>🌱 Seedling</td><td>Learn 10 words</td><td>Small sprout icon</td></tr>
+<tr><td>📖 Bookworm</td><td>Complete 5 lessons</td><td>Stack of books</td></tr>
+<tr><td>🔥 On Fire</td><td>7-day streak</td><td>Fire badge</td></tr>
+<tr><td>🎬 Movie Buff</td><td>Watch 50 TV clips</td><td>Clapperboard</td></tr>
+<tr><td>🏆 Vocabulary Hero</td><td>Learn 500 words</td><td>Gold trophy</td></tr>
+<tr><td>🌍 Globetrotter</td><td>Master travel vocabulary</td><td>Globe icon</td></tr>
+<tr><td>👑 Boss Slayer</td><td>Beat 10 boss battles</td><td>Crown</td></tr>
+</tbody></table>
+<h3 id="leaderboards"><a class="anchor" href="#leaderboards">#</a> Leaderboards</h3>
+<ul>
+<li><strong>Relative leaderboards:</strong> Place user in a cohort of 30 similarly-leveled learners (not global)</li>
+<li><strong>Weekly leagues:</strong> Reset weekly to keep competition fresh (Duolingo model)</li>
+<li><strong>Seeding:</strong> Use App Store pre-orders or launch campaigns to ensure leaderboards are populated from Day 1 (Runify secured 3,000 Day-1 downloads this way)</li>
+</ul>
+<hr>
+<h2 id="4-widget-strategy"><a class="anchor" href="#4-widget-strategy">#</a> 4. Widget Strategy</h2>
+<h3 id="why-widgets-matter"><a class="anchor" href="#why-widgets-matter">#</a> Why Widgets Matter</h3>
+<ul>
+<li>Widgets occupy <strong>massive, highly visible real estate</strong> on the user&#x27;s phone</li>
+<li>They act as <strong>persistent visual reminders</strong> without relying on push notifications</li>
+<li>Users who add widgets have <strong>2-3× higher DAU</strong></li>
+</ul>
+<h3 id="wordbox-widget-designs"><a class="anchor" href="#wordbox-widget-designs">#</a> Wordbox Widget Designs</h3>
+<h4 id="home-screen-widget-medium"><a class="anchor" href="#home-screen-widget-medium">#</a> Home Screen Widget (Medium)</h4>
+<pre><code>┌────────────────────────────────┐
+│ 🔥 12-Day Streak              │
+│                                │
+│ Today&#x27;s Word: &quot;Serendipity&quot;    │
+│ ▸ Tap to learn in context      │
+│                                │
+│ ████████░░ 68% weekly goal     │
+└────────────────────────────────┘</code></pre>
+<h4 id="lock-screen-widget-small"><a class="anchor" href="#lock-screen-widget-small">#</a> Lock Screen Widget (Small)</h4>
+<pre><code>┌──────────────────┐
+│ 🔥 12 | 📖 347   │
+│ streak  words    │
+└──────────────────┘</code></pre>
+<h4 id="lock-screen-widget-daily-word"><a class="anchor" href="#lock-screen-widget-daily-word">#</a> Lock Screen Widget (Daily Word)</h4>
+<pre><code>┌──────────────────────┐
+│ &quot;Serendipity&quot; 🎬     │
+│ finding pleasant     │
+│ things by chance     │
+└──────────────────────┘</code></pre>
+<h3 id="implementation-priority"><a class="anchor" href="#implementation-priority">#</a> Implementation Priority</h3>
+<ol>
+<li><strong>iOS Lock Screen Widget</strong> (highest visibility, lowest friction)</li>
+<li><strong>iOS Home Screen Widget</strong> (medium, shows streak + daily word)</li>
+<li><strong>Android Home Screen Widget</strong> (match iOS parity)</li>
+<li><strong>Apple Watch complication</strong> (future — shows streak count)</li>
+</ol>
+<hr>
+<h2 id="5-push-notification-strategy"><a class="anchor" href="#5-push-notification-strategy">#</a> 5. Push Notification Strategy</h2>
+<h3 id="current-problem"><a class="anchor" href="#current-problem">#</a> Current Problem</h3>
+<ul>
+<li>17.3M notifications sent → 25,816 opens → <strong>0.15% open rate</strong></li>
+<li>62% of users <strong>deny</strong> notification permissions</li>
+<li>Notifications are likely generic, untargeted, and too frequent</li>
+</ul>
+<h3 id="fix-quality-over-quantity"><a class="anchor" href="#fix-quality-over-quantity">#</a> Fix: Quality Over Quantity</h3>
+<h4 id="permission-request-timing"><a class="anchor" href="#permission-request-timing">#</a> Permission Request Timing</h4>
+<ul>
+<li><strong>Never</strong> ask for notification permission on first launch</li>
+<li>Ask <strong>after</strong> the user completes Lesson 1 and sees their score</li>
+<li>Frame it as value: &quot;Want a daily 2-minute word? We&#x27;ll remind you at your preferred time.&quot;</li>
+<li>Let user <strong>choose their reminder time</strong> → dramatically increases opt-in</li>
+</ul>
+<h4 id="notification-schedule"><a class="anchor" href="#notification-schedule">#</a> Notification Schedule</h4>
+<table><tbody>
+<tr><th>Type</th><th>Time</th><th>Content</th><th>Frequency</th></tr>
+<tr><td>🥕 Morning Carrot</td><td>User&#x27;s chosen time</td><td>&quot;Your daily word is ready! Learn it in 2 min 🎬&quot;</td><td>Daily</td></tr>
+<tr><td>🪵 Evening Stick</td><td>+10 hours after carrot</td><td>&quot;Your 14-day streak breaks in 2 hours! Save it now 🔥&quot;</td><td>Only if carrot ignored</td></tr>
+<tr><td>🎉 Milestone</td><td>After achievement</td><td>&quot;You just learned your 100th word! 🏆&quot;</td><td>On trigger</td></tr>
+<tr><td>📊 Weekly Recap</td><td>Sunday evening</td><td>&quot;This week: 7 words learned, 5 clips watched. Keep going!&quot;</td><td>Weekly</td></tr>
+<tr><td>🔇 Silence Break</td><td>After 3 days inactive</td><td>&quot;We miss you, [Name]. Your vocabulary garden is wilting 🌱&quot;</td><td>Once</td></tr>
+</tbody></table>
+<h4 id="notification-volume-caps"><a class="anchor" href="#notification-volume-caps">#</a> Notification Volume Caps</h4>
+<ul>
+<li><strong>Max 2 notifications per day</strong> (carrot + stick)</li>
+<li><strong>Max 1 re-engagement per week</strong> for inactive users</li>
+<li>After 2 weeks of inactivity with no opens → stop sending (Duolingo&#x27;s &quot;These reminders don&#x27;t seem to be working&quot; approach)</li>
+</ul>
+<hr>
+<h2 id="6-improving-retention-at-each-stage"><a class="anchor" href="#6-improving-retention-at-each-stage">#</a> 6. Improving Retention at Each Stage</h2>
+<h3 id="day-1-time-to-magic-target-25-30"><a class="anchor" href="#day-1-time-to-magic-target-25-30">#</a> Day 1: Time to Magic (Target: 25-30%)</h3>
+<p><strong>Current D1:</strong> 13.6% — <strong>86.4% of users never come back after Day 0</strong></p>
+<p><strong>Root Cause:</strong> 30% of users who start Lesson 1 don&#x27;t finish it. Combined with 20+ seconds of load time, users never experience value.</p>
+<table><tbody>
+<tr><th>Action</th><th>Expected Impact</th></tr>
+<tr><td>Cut cold start from 6s → &lt;2.5s</td><td>+3-5% D1</td></tr>
+<tr><td>Make onboarding tappable (no audio blocking)</td><td>+2-3% D1</td></tr>
+<tr><td>Ensure first lesson is completable in &lt;5 min</td><td>+3-5% D1</td></tr>
+<tr><td>Difficulty calibration (easier first lesson)</td><td>+2-3% D1</td></tr>
+<tr><td>Post-lesson &quot;come back tomorrow&quot; hook with streak start</td><td>+2-3% D1</td></tr>
+</tbody></table>
+<p><strong>85% of users decide whether to keep an app within 5 minutes.</strong> Wordbox currently wastes 2-3 of those minutes on loading.</p>
+<h3 id="day-7-habit-formation-target-10-15"><a class="anchor" href="#day-7-habit-formation-target-10-15">#</a> Day 7: Habit Formation (Target: 10-15%)</h3>
+<p><strong>Current D7:</strong> 2.6%</p>
+<table><tbody>
+<tr><th>Action</th><th>Expected Impact</th></tr>
+<tr><td>Daily word micro-session (2 min)</td><td>+3-5% D7</td></tr>
+<tr><td>Streak system launch</td><td>+2-4% D7</td></tr>
+<tr><td>Push notification optimization (carrot/stick)</td><td>+1-3% D7</td></tr>
+<tr><td>Widget launch</td><td>+1-2% D7</td></tr>
+</tbody></table>
+<h3 id="day-30-long-term-stickiness-target-5-8"><a class="anchor" href="#day-30-long-term-stickiness-target-5-8">#</a> Day 30: Long-Term Stickiness (Target: 5-8%)</h3>
+<p><strong>Current D30:</strong> 0.77%</p>
+<table><tbody>
+<tr><th>Action</th><th>Expected Impact</th></tr>
+<tr><td>Gamification (XP, levels, badges)</td><td>+1-3% D30</td></tr>
+<tr><td>Leaderboards (weekly leagues)</td><td>+1-2% D30</td></tr>
+<tr><td>Goal-aligned content tracks (dating, travel, etc.)</td><td>+1-2% D30</td></tr>
+<tr><td>New content drops (fresh TV series monthly)</td><td>+0.5-1% D30</td></tr>
+</tbody></table>
+<hr>
+<h2 id="7-the-hard-blocking-model-nuclear-option"><a class="anchor" href="#7-the-hard-blocking-model-nuclear-option">#</a> 7. The &quot;Hard Blocking&quot; Model (Nuclear Option)</h2>
+<h3 id="what-it-is"><a class="anchor" href="#what-it-is">#</a> What It Is</h3>
+<ul>
+<li>Some apps achieve <strong>60% Day 30 retention</strong> by physically blocking phone usage until the user completes a task</li>
+<li><strong>Pray Screen / Prayer Lock:</strong> Users cannot open ANY other app until they complete a daily prayer</li>
+</ul>
+<h3 id="wordbox-equivalent-experimental"><a class="anchor" href="#wordbox-equivalent-experimental">#</a> Wordbox Equivalent (Experimental)</h3>
+<ul>
+<li><strong>&quot;Screen Time Guardian&quot; mode:</strong> Users opt-in to have Wordbox block social media apps (TikTok, Instagram) until they complete their daily word</li>
+<li>This is opt-in and targets users who specifically want to replace doom-scrolling with learning</li>
+<li><strong>Extremely high retention</strong> but requires careful UX design to avoid frustration</li>
+</ul>
+<hr>
+<h2 id="8-content-freshness-journey-alignment"><a class="anchor" href="#8-content-freshness-journey-alignment">#</a> 8. Content Freshness &amp; Journey Alignment</h2>
+<h3 id="problem-engagement-time-is-declining"><a class="anchor" href="#problem-engagement-time-is-declining">#</a> Problem: Engagement Time is Declining</h3>
+<p>Average engagement time per active user is trending <strong>downward</strong>:</p>
+<ul>
+<li>Day 0-10: ~400s (6.7 min)</li>
+<li>Day 100-150: ~380s (6.3 min)</li>
+<li>Day 200-209: ~340s (5.7 min)</li>
+</ul>
+<h3 id="fix-goal-aligned-topic-tracks-cake-english-model"><a class="anchor" href="#fix-goal-aligned-topic-tracks-cake-english-model">#</a> Fix: Goal-Aligned Topic Tracks (Cake English Model)</h3>
+<p>Currently, lessons feel disconnected from onboarding goals. Structure curriculum into clear tracks:</p>
+<table><tbody>
+<tr><th>Track</th><th>Target User</th><th>Content Focus</th></tr>
+<tr><td>🏢 Business English</td><td>Job seekers, professionals</td><td>Office, Silicon Valley, Suits</td></tr>
+<tr><td>✈️ Travel Survival</td><td>Travelers</td><td>Travel shows, documentaries</td></tr>
+<tr><td>💬 Social English</td><td>Social learners</td><td>Friends, sitcoms, dating shows</td></tr>
+<tr><td>📚 Academic English</td><td>Students, test-takers</td><td>Documentaries, dramas</td></tr>
+<tr><td>🎬 Pop Culture</td><td>Entertainment seekers</td><td>Latest trending series</td></tr>
+</tbody></table>
+<h3 id="fix-longer-video-clips"><a class="anchor" href="#fix-longer-video-clips">#</a> Fix: Longer Video Clips</h3>
+<ul>
+<li>Current: 3-second clips (too short for context)</li>
+<li>Target: <strong>10-15 second clips</strong> with full sentence + narrative buffer</li>
+<li>Allows immersive, contextual learning vs. isolated word flashing</li>
+</ul>
+  </main>
+</body>
+</html>

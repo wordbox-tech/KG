@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordbox: Analytics &amp; Measurement Framework</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">All docs</a></nav>
+    <h1 id="wordbox-analytics-measurement-framework"><a class="anchor" href="#wordbox-analytics-measurement-framework">#</a> Wordbox: Analytics &amp; Measurement Framework</h1>
+<blockquote><strong>Source:</strong> Research synthesized from YouTube Knowledge Bank Parts 1, 2 &amp; 3 (701 video sources)</blockquote>
+<blockquote><strong>Applied To:</strong> Wordbox English — Current: Firebase-only analytics, no granular intra-lesson tracking</blockquote>
+<hr>
+<h2 id="1-the-analytics-tech-stack"><a class="anchor" href="#1-the-analytics-tech-stack">#</a> 1. The Analytics Tech Stack</h2>
+<h3 id="recommended-stack-for-wordbox"><a class="anchor" href="#recommended-stack-for-wordbox">#</a> Recommended Stack for Wordbox</h3>
+<table><tbody>
+<tr><th>Tool</th><th>Purpose</th><th>Priority</th><th>Cost</th></tr>
+<tr><td><strong>RevenueCat</strong></td><td>Subscription infrastructure, MRR/ARR, install-to-paid metrics</td><td>P0 (partially integrated)</td><td>Free tier available</td></tr>
+<tr><td><strong>Superwall</strong></td><td>Remote paywall A/B testing without app updates</td><td>P0</td><td>Free tier available</td></tr>
+<tr><td><strong>Firebase Analytics</strong></td><td>Event tracking, cohort analysis, crash reporting</td><td>Already in use</td><td>Free</td></tr>
+<tr><td><strong>PostHog</strong></td><td>Product analytics, session replays, A/B testing, funnels</td><td>P1</td><td>Free startup program ($50K credits)</td></tr>
+<tr><td><strong>Mixpanel</strong></td><td>Event-based analytics, user flows, feature engagement</td><td>P1 (alternative to PostHog)</td><td>Free tier</td></tr>
+<tr><td><strong>Sensor Tower</strong></td><td>Market intelligence, competitor revenue, keyword trends</td><td>P1</td><td>Paid</td></tr>
+<tr><td><strong>Amplitude</strong></td><td>Deep unit economics, ROAS panels, drop-off analysis</td><td>P2</td><td>Free tier</td></tr>
+<tr><td><strong>Singular / Adjust / AppsFlyer</strong></td><td>Mobile Measurement Partner (MMP) for ad attribution</td><td>P1 (when scaling paid ads)</td><td>Varies</td></tr>
+</tbody></table>
+<h3 id="why-each-tool-matters"><a class="anchor" href="#why-each-tool-matters">#</a> Why Each Tool Matters</h3>
+<ul>
+<li><strong>Sensor Tower:</strong> Use <em>before</em> any product decision. Track competitor revenues, validate niches. If apps in your space are making $50-100K+/month, the market is proven.</li>
+<li><strong>PostHog/Mixpanel:</strong> Track <em>every feature click</em> inside the app. Identify which features users love most → make that the focal point of marketing.</li>
+<li><strong>Superwall:</strong> Remotely swap, A/B test, and analyze paywall designs in real-time. No app update needed. The single biggest revenue lever.</li>
+<li><strong>RevenueCat:</strong> Calculate exact install-to-paid conversion, MRR, churn, and LTV per cohort. Industry standard.</li>
+</ul>
+<hr>
+<h2 id="2-north-star-metrics"><a class="anchor" href="#2-north-star-metrics">#</a> 2. North Star Metrics</h2>
+<h3 id="the-unit-economics-equation"><a class="anchor" href="#the-unit-economics-equation">#</a> The Unit Economics Equation</h3>
+<pre><code>LTV &gt; CAC → Profitable growth engine</code></pre>
+<pre><code>LTV:CAC Ratio ≥ 3:1 → Highly profitable
+LTV:CAC Ratio = 1:1 → Breaking even
+LTV:CAC Ratio &lt; 1:1 → Burning money</code></pre>
+<h3 id="key-metrics-dashboard"><a class="anchor" href="#key-metrics-dashboard">#</a> Key Metrics Dashboard</h3>
+<table><tbody>
+<tr><th>Metric</th><th>Definition</th><th>Wordbox Current</th><th>Target</th><th>Benchmark</th></tr>
+<tr><td><strong>D1 Retention</strong></td><td>% users who return Day 1</td><td>13.6%</td><td>25-30%</td><td>25-35% (education)</td></tr>
+<tr><td><strong>D7 Retention</strong></td><td>% users who return Day 7</td><td>2.6%</td><td>10-15%</td><td>10-15% (education)</td></tr>
+<tr><td><strong>D30 Retention</strong></td><td>% users who return Day 30</td><td>0.77%</td><td>5-8%</td><td>5-10% (education)</td></tr>
+<tr><td><strong>DAU/MAU</strong></td><td>Daily stickiness ratio</td><td>5-6.4%</td><td>15-20%</td><td>15-20% (education)</td></tr>
+<tr><td><strong>Install-to-Paid</strong></td><td>% installs that convert to paid</td><td>~3.6%</td><td>10%+ (US)</td><td>4% min, 10%+ exceptional</td></tr>
+<tr><td><strong>Trial Start Rate</strong></td><td>% paywall viewers who start trial</td><td>8.2%</td><td>15%+</td><td>15% healthy, 34% exceptional</td></tr>
+<tr><td><strong>Trial-to-Paid</strong></td><td>% trials that convert to paid</td><td>71% ✅</td><td>Maintain</td><td>30% min, 50%+ excellent</td></tr>
+<tr><td><strong>Paywall Close Rate</strong></td><td>% who close paywall without action</td><td>90.5%</td><td>&lt;70%</td><td>—</td></tr>
+<tr><td><strong>ARPU</strong></td><td>Revenue per active user</td><td>~$1.30/month</td><td>$2-3+</td><td>$1-3 global (education)</td></tr>
+<tr><td><strong>LTV</strong></td><td>Lifetime revenue per paying user</td><td>~$28 (est.)</td><td>$60+</td><td>Varies</td></tr>
+<tr><td><strong>CAC</strong></td><td>Cost to acquire a paying user</td><td>Unknown</td><td>&lt;$20</td><td>—</td></tr>
+<tr><td><strong>Monthly Churn</strong></td><td>% subscribers who cancel monthly</td><td>~27% (cancel rate)</td><td>&lt;10%</td><td>10% baseline</td></tr>
+<tr><td><strong>Notification Open Rate</strong></td><td>% notifications opened</td><td>0.15%</td><td>3-5%</td><td>3-5%</td></tr>
+<tr><td><strong>Review Rate</strong></td><td>% users who leave App Store review</td><td>0.35%</td><td>1-3%</td><td>1-3% industry avg</td></tr>
+</tbody></table>
+<hr>
+<h2 id="3-funnel-tracking-framework"><a class="anchor" href="#3-funnel-tracking-framework">#</a> 3. Funnel Tracking Framework</h2>
+<h3 id="the-complete-user-journey-events-to-track"><a class="anchor" href="#the-complete-user-journey-events-to-track">#</a> The Complete User Journey (Events to Track)</h3>
+<pre><code>app_install
+    │
+    ├── first_open
+    │       │
+    │       ├── onboarding_screen_1_view
+    │       ├── onboarding_screen_2_view
+    │       ├── ...
+    │       ├── onboarding_screen_N_view
+    │       ├── onboarding_genre_selected (with genre params)
+    │       ├── onboarding_proficiency_selected (with level param)
+    │       ├── onboarding_goal_selected (with goal param)
+    │       ├── onboarding_plan_generated
+    │       │
+    │       ├── review_prompt_shown (during onboarding)
+    │       ├── review_submitted / review_dismissed
+    │       │
+    │       ├── paywall_1_view (post-onboarding)
+    │       ├── paywall_1_trial_start / paywall_1_purchase / paywall_1_close
+    │       │
+    │       ├── guest_mode_entered
+    │       │
+    │       ├── lesson_1_start
+    │       ├── lesson_video_start          ← MISSING (P0)
+    │       ├── lesson_video_complete
+    │       ├── lesson_pronunciation_start   ← MISSING (P0)
+    │       ├── lesson_pronunciation_complete
+    │       ├── lesson_question_answer (with correct/incorrect param)
+    │       ├── lesson_1_complete
+    │       ├── lesson_1_score_view
+    │       │
+    │       ├── paywall_2_view (post-lesson)
+    │       ├── paywall_2_trial_start / paywall_2_purchase / paywall_2_close
+    │       │
+    │       ├── referral_modal_view
+    │       ├── referral_share_sent / referral_dismissed
+    │       │
+    │       ├── lesson_2_start → lesson_2_complete
+    │       ├── lesson_3_start → lesson_3_complete
+    │       ├── boss_battle_start → boss_battle_complete
+    │       │
+    │       ├── hard_paywall_view (Lesson 4)
+    │       ├── hard_paywall_purchase / hard_paywall_close  ← MISSING
+    │       │
+    │       ├── account_created (post-purchase binding)
+    │       │
+    │       └── premium_activated
+    │
+    ├── session_start (daily)
+    │       ├── daily_word_start
+    │       ├── daily_word_complete
+    │       ├── streak_maintained / streak_broken
+    │       ├── widget_tap
+    │       └── notification_opened (with type param)
+    │
+    └── app_remove (uninstall)</code></pre>
+<h3 id="missing-events-that-must-be-added-p0"><a class="anchor" href="#missing-events-that-must-be-added-p0">#</a> Missing Events That Must Be Added (P0)</h3>
+<table><tbody>
+<tr><th>Event</th><th>Why It&#x27;s Critical</th></tr>
+<tr><td><code>lesson_video_start</code></td><td>Know where in Lesson 1 the 30% drop-off happens</td></tr>
+<tr><td><code>lesson_pronunciation_start</code></td><td>Identify if pronunciation is the blocker</td></tr>
+<tr><td><code>hard_paywall_close</code></td><td>Track hard paywall rejection rate separately</td></tr>
+<tr><td><code>time_to_first_lesson</code></td><td>Measure cold start performance improvements</td></tr>
+<tr><td><code>onboarding_screen_N_view</code></td><td>Granular per-screen drop-off in new onboarding</td></tr>
+<tr><td><code>widget_added</code> / <code>widget_removed</code></td><td>Correlate widget usage with retention</td></tr>
+<tr><td><code>streak_frozen</code></td><td>Track streak freeze usage</td></tr>
+<tr><td><code>referral_accepted</code></td><td>Track actual referral conversions</td></tr>
+</tbody></table>
+<h3 id="current-analytics-gaps"><a class="anchor" href="#current-analytics-gaps">#</a> Current Analytics Gaps</h3>
+<table><tbody>
+<tr><th>What We Know</th><th>What We Don&#x27;t Know</th></tr>
+<tr><td>30% drop between lesson start and complete</td><td><em>Where</em> in the lesson they drop (video? pronunciation? quiz?)</td></tr>
+<tr><td>90.5% close the paywall</td><td>Which paywall (onboarding vs. post-lesson vs. hard)</td></tr>
+<tr><td>274K &quot;don&#x27;t add series&quot; events</td><td>What series they wanted instead</td></tr>
+<tr><td>17M notifications sent, 0.15% opened</td><td>Which notification <em>types</em> get opened</td></tr>
+<tr><td>Engagement time declining over months</td><td>Which features retain long-term users vs. churn them</td></tr>
+</tbody></table>
+<hr>
+<h2 id="4-ab-testing-framework"><a class="anchor" href="#4-ab-testing-framework">#</a> 4. A/B Testing Framework</h2>
+<h3 id="macro-vs-micro-tests"><a class="anchor" href="#macro-vs-micro-tests">#</a> Macro vs. Micro Tests</h3>
+<blockquote><strong>Critical Mistake:</strong> Testing &quot;micro&quot; changes (button color, copy tweaks) requires massive user volume for statistical significance. <strong>Test &quot;macro&quot; changes instead.</strong></blockquote>
+<table><tbody>
+<tr><th>Test Type</th><th>Example</th><th>Expected Impact</th><th>Volume Needed</th></tr>
+<tr><td><strong>Macro</strong> ✅</td><td>Hard paywall vs. soft paywall</td><td>25-50% conversion swing</td><td>~1,000 users</td></tr>
+<tr><td><strong>Macro</strong> ✅</td><td>Single-page vs. multi-page onboarding</td><td>10-30% conversion swing</td><td>~2,000 users</td></tr>
+<tr><td><strong>Macro</strong> ✅</td><td>Video paywall vs. static paywall</td><td>5-20% conversion swing</td><td>~2,000 users</td></tr>
+<tr><td><strong>Macro</strong> ✅</td><td>3-day trial vs. 7-day trial</td><td>2-7% cancellation difference</td><td>~5,000 users</td></tr>
+<tr><td>Micro ❌</td><td>&quot;Get Started&quot; vs. &quot;Begin Journey&quot; button text</td><td>1-3% swing</td><td>~50,000+ users</td></tr>
+<tr><td>Micro ❌</td><td>Blue button vs. green button</td><td>&lt;1% swing</td><td>~100,000+ users</td></tr>
+</tbody></table>
+<h3 id="ab-test-prioritization-queue-for-wordbox"><a class="anchor" href="#ab-test-prioritization-queue-for-wordbox">#</a> A/B Test Prioritization Queue for Wordbox</h3>
+<table><tbody>
+<tr><th>#</th><th>Test</th><th>Hypothesis</th><th>Primary Metric</th></tr>
+<tr><td>1</td><td>Hard paywall at Lesson 4 vs. current placement</td><td>Hard paywall will increase conversion by 25%+</td><td>Install-to-paid rate</td></tr>
+<tr><td>2</td><td>Extended onboarding (13 screens) vs. current chat</td><td>Extended flow will increase trial start by 16%+</td><td>Trial start rate</td></tr>
+<tr><td>3</td><td>Trial timeline transparency vs. current paywall</td><td>Timeline will increase trial starts by 46%</td><td>Trial start rate</td></tr>
+<tr><td>4</td><td>&quot;No commitment, cancel anytime&quot; text added</td><td>Will bump conversion rate</td><td>Trial start rate</td></tr>
+<tr><td>5</td><td>Annual default vs. current pricing display</td><td>Annual default will increase LTV</td><td>ARPU / LTV</td></tr>
+<tr><td>6</td><td>Transaction abandonment offer (50% off)</td><td>Will capture 5-10% of paywall closers</td><td>Revenue per install</td></tr>
+<tr><td>7</td><td>7-day trial vs. 3-day trial</td><td>7-day will reduce cancellations by 5-7%</td><td>Trial-to-paid rate</td></tr>
+<tr><td>8</td><td>Netflix genre grid vs. chat-style selection</td><td>Grid will reduce onboarding time by 50%+</td><td>Onboarding completion</td></tr>
+<tr><td>9</td><td>Post-onboarding review prompt vs. current timing</td><td>Will increase review rate to 50%+ acceptance</td><td>App Store rating volume</td></tr>
+<tr><td>10</td><td>Morning carrot + evening stick notifications</td><td>Will improve D7 retention by 3-5%</td><td>D7 retention</td></tr>
+</tbody></table>
+<h3 id="assisted-conversions-the-hidden-metric"><a class="anchor" href="#assisted-conversions-the-hidden-metric">#</a> &quot;Assisted Conversions&quot; — The Hidden Metric</h3>
+<ul>
+<li>When testing new onboarding screens, don&#x27;t just look at immediate purchases</li>
+<li>Sometimes a screen causes a slight drop in engagement but dramatically increases intent later</li>
+<li>If purchases remain neutral, look at <strong>&quot;assisted conversions&quot;</strong> as a tiebreaker</li>
+</ul>
+<hr>
+<h2 id="5-revenue-tracking-dashboard"><a class="anchor" href="#5-revenue-tracking-dashboard">#</a> 5. Revenue Tracking Dashboard</h2>
+<h3 id="what-to-track-in-revenuecat"><a class="anchor" href="#what-to-track-in-revenuecat">#</a> What to Track in RevenueCat</h3>
+<table><tbody>
+<tr><th>Metric</th><th>Cadence</th><th>Action Trigger</th></tr>
+<tr><td>MRR / ARR</td><td>Daily</td><td>If declining &gt;5% week-over-week → investigate</td></tr>
+<tr><td>Trial starts per day</td><td>Daily</td><td>If dropping → check onboarding changes</td></tr>
+<tr><td>Trial-to-paid conversion</td><td>Weekly</td><td>If below 50% → investigate churn reasons</td></tr>
+<tr><td>Refund rate</td><td>Weekly</td><td>If rising → content quality issue</td></tr>
+<tr><td>Billing failures</td><td>Daily</td><td><code>revcat_trial_billing_issue</code>: 2,344 events → must investigate</td></tr>
+<tr><td>LTV by cohort</td><td>Monthly</td><td>Compare Jan vs Feb vs Mar cohorts</td></tr>
+<tr><td>LTV by country</td><td>Monthly</td><td>Identify highest-value markets for UA targeting</td></tr>
+<tr><td>LTV by acquisition channel</td><td>Monthly</td><td>Know which channel delivers best users</td></tr>
+</tbody></table>
+<h3 id="revenue-source-breakdown-current"><a class="anchor" href="#revenue-source-breakdown-current">#</a> Revenue Source Breakdown (Current)</h3>
+<table><tbody>
+<tr><th>Source</th><th>Monthly</th><th>%</th><th>Opportunity</th></tr>
+<tr><td>IAP (one-time)</td><td>$16,744</td><td>65.5%</td><td>Should shift toward subscriptions</td></tr>
+<tr><td>Subscriptions</td><td>$11,138</td><td>34.5%</td><td>Grow with better paywall</td></tr>
+<tr><td>Ad Revenue</td><td><strong>$0</strong></td><td>0%</td><td><strong>$8-21K/month potential</strong></td></tr>
+<tr><td>Web2App savings</td><td>$0</td><td>0%</td><td><strong>$8K/month</strong> saved on commission</td></tr>
+<tr><td><strong>Total Potential</strong></td><td><strong>$47-58K/month</strong></td><td>—</td><td><strong>vs. current $27,882</strong></td></tr>
+</tbody></table>
+<hr>
+<h2 id="6-competitive-intelligence-tracking"><a class="anchor" href="#6-competitive-intelligence-tracking">#</a> 6. Competitive Intelligence Tracking</h2>
+<h3 id="tools-cadence"><a class="anchor" href="#tools-cadence">#</a> Tools &amp; Cadence</h3>
+<table><tbody>
+<tr><th>Activity</th><th>Tool</th><th>Frequency</th></tr>
+<tr><td>Track Duolingo, Cake English, Babbel revenue</td><td>Sensor Tower</td><td>Monthly</td></tr>
+<tr><td>Monitor competitor App Store keyword rankings</td><td>Sensor Tower / App Annie</td><td>Bi-weekly</td></tr>
+<tr><td>Screenshot competitor onboarding flows</td><td>Manual (download apps)</td><td>Quarterly</td></tr>
+<tr><td>Track competitor TikTok content strategies</td><td>Manual scroll + Spy Talk</td><td>Weekly</td></tr>
+<tr><td>Monitor competitor pricing changes</td><td>Manual (App Store check)</td><td>Monthly</td></tr>
+</tbody></table>
+<h3 id="key-competitors-to-track"><a class="anchor" href="#key-competitors-to-track">#</a> Key Competitors to Track</h3>
+<table><tbody>
+<tr><th>App</th><th>Monthly Revenue (est.)</th><th>Key Strength</th></tr>
+<tr><td>Duolingo</td><td>~$33M/month</td><td>Gamification + streaks</td></tr>
+<tr><td>Cake English</td><td>~$500K/month</td><td>Goal-aligned topics, TV clips</td></tr>
+<tr><td>Babbel</td><td>~$5M/month</td><td>Structured courses</td></tr>
+<tr><td>Pingo</td><td>~$500K/month</td><td>AI language learning</td></tr>
+<tr><td>Jungle</td><td>~$80-100K/month</td><td>AI study, growing tree UX</td></tr>
+</tbody></table>
+<hr>
+<h2 id="7-education-app-benchmarks-reference"><a class="anchor" href="#7-education-app-benchmarks-reference">#</a> 7. Education App Benchmarks Reference</h2>
+<h3 id="retention-benchmarks"><a class="anchor" href="#retention-benchmarks">#</a> Retention Benchmarks</h3>
+<table><tbody>
+<tr><th>Timeframe</th><th>Average</th><th>Good</th><th>Exceptional</th></tr>
+<tr><td>Day 1</td><td>20-25%</td><td>25-30%</td><td>35%+</td></tr>
+<tr><td>Day 7</td><td>8-12%</td><td>12-15%</td><td>20%+</td></tr>
+<tr><td>Day 30</td><td>3-5%</td><td>5-8%</td><td>10%+</td></tr>
+</tbody></table>
+<h3 id="monetization-benchmarks"><a class="anchor" href="#monetization-benchmarks">#</a> Monetization Benchmarks</h3>
+<table><tbody>
+<tr><th>Metric</th><th>Average</th><th>Good</th><th>Exceptional</th></tr>
+<tr><td>Install-to-Paid</td><td>2-4%</td><td>5-10%</td><td>10%+</td></tr>
+<tr><td>Trial Start Rate</td><td>8-12%</td><td>15-20%</td><td>30%+</td></tr>
+<tr><td>Trial-to-Paid</td><td>30-40%</td><td>50%</td><td>55%+</td></tr>
+<tr><td>Monthly Churn</td><td>10-15%</td><td>8-10%</td><td>&lt;5%</td></tr>
+<tr><td>Free-to-Paid (freemium)</td><td>2-3%</td><td>3-5%</td><td>5%+</td></tr>
+<tr><td>DAU/MAU</td><td>10-15%</td><td>15-20%</td><td>30%+</td></tr>
+</tbody></table>
+<h3 id="growth-benchmarks"><a class="anchor" href="#growth-benchmarks">#</a> Growth Benchmarks</h3>
+<table><tbody>
+<tr><th>Metric</th><th>Average</th><th>Good</th><th>Exceptional</th></tr>
+<tr><td>Organic % of installs</td><td>30-50%</td><td>50-70%</td><td>70%+</td></tr>
+<tr><td>Referral conversion rate</td><td>5-10%</td><td>10-20%</td><td>20%+</td></tr>
+<tr><td>Review rate</td><td>0.5-1%</td><td>1-2%</td><td>3%+</td></tr>
+<tr><td>K-Factor (viral coefficient)</td><td>0.1-0.3</td><td>0.3-0.5</td><td>0.5+</td></tr>
+</tbody></table>
+  </main>
+</body>
+</html>
